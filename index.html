@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="es-EC" data-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#FFF8EF" />
+    <title>Kronchos | Chochos dulces crocantes</title>
+    <meta
+      name="description"
+      content="Chochos tostados ecuatorianos con cobertura dulce y crocante. Elige tus bolsas de 30 g a $1,25 cada una."
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="./public/media/brand/personaje-icono.png"
+    />
+    <link rel="stylesheet" href="./public/store/store.css" />
+    <link rel="stylesheet" href="./public/store/flavors.css" />
+    <link rel="stylesheet" href="./public/store/checkout.css" />
+    <link rel="stylesheet" href="./public/store/motion.css?v=3s-auto" />
+    <link rel="stylesheet" href="./public/store/intro.css?v=3s-auto" />
+    <link
+      rel="preload"
+      as="image"
+      href="./public/media/brand/logo-transparente.png"
+    />
+    <script src="./public/store/intro.js?v=3s-auto"></script>
+    <script defer src="./public/store/catalog.js"></script>
+    <script defer src="./public/store/cart.js"></script>
+    <script defer src="./public/store/motion.js?v=3s-auto"></script>
+  </head>
+  <body id="inicio">
+    <div class="store-intro" aria-hidden="true" inert hidden>
+      <svg
+        class="store-intro__art"
+        width="100%"
+        height="100%"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient
+            id="intro-paper"
+            gradientUnits="userSpaceOnUse"
+            x1="-360"
+            y1="-280"
+            x2="400"
+            y2="350"
+          >
+            <stop stop-color="#fff8ef" />
+            <stop offset=".6" stop-color="#ffebbc" />
+            <stop offset="1" stop-color="#f5bd52" />
+          </linearGradient>
+          <path
+            id="intro-kernel"
+            d="M-24 4C-24-8-12-18 3-18c14 0 25 9 23 20-2 13-18 22-33 20-10-1-17-8-17-18Z"
+          />
+        </defs>
+        <svg x="50%" y="59%" width="1" height="1" overflow="visible">
+          <g class="store-intro__aperture">
+            <!-- The inner contour cuts a seed-shaped window onto the actual store. -->
+            <path
+              fill="url(#intro-paper)"
+              fill-rule="evenodd"
+              d="M-16000-16000H16000V16000H-16000Z M-24 4C-24-8-12-18 3-18c14 0 25 9 23 20-2 13-18 22-33 20-10-1-17-8-17-18Z"
+            />
+            <g class="store-intro__kernel">
+              <use
+                href="#intro-kernel"
+                fill="#f5bd52"
+                stroke="#593822"
+                stroke-width="2"
+              />
+              <path
+                d="M-17 10c7-13 20-4 34-21"
+                fill="none"
+                stroke="#985226"
+                stroke-width="3.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M-17-1c3-6 7-9 13-11"
+                fill="none"
+                stroke="#fff5d9"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </g>
+          </g>
+        </svg>
+      </svg>
+      <img
+        class="store-intro__logo"
+        width="954"
+        height="364"
+        src="./public/media/brand/logo-transparente.png"
+        alt=""
+        fetchpriority="high"
+      />
+    </div>
+    <svg
+      width="0"
+      height="0"
+      class="symbols"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol
+          id="i-bag"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 8h14l1 13H4L5 8Z" />
+          <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+        </symbol>
+        <symbol
+          id="i-arrow"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 12h15m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol
+          id="i-down"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 4v15m-6-6 6 6 6-6" />
+        </symbol>
+        <symbol
+          id="i-plus"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14M12 5v14" />
+        </symbol>
+        <symbol
+          id="i-minus"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14" />
+        </symbol>
+        <symbol
+          id="i-close"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m6 6 12 12m0-12L6 18" />
+        </symbol>
+        <symbol
+          id="i-bean"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M18 3c4-1 5 4 2 10-3 6-11 10-16 6-5-6 0-13 6-11 4 2 5-4 8-5Z"
+          />
+          <path d="M6 15c4 1 8-1 10-5" />
+        </symbol>
+        <symbol
+          id="i-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M20 4l-3 3M7 17l-3 3"
+          />
+        </symbol>
+        <symbol
+          id="i-pin"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+          <circle cx="12" cy="10" r="2" />
+        </symbol>
+        <symbol
+          id="i-weight"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 9h12l3 12H3L6 9Z" />
+          <circle cx="12" cy="6" r="3" />
+        </symbol>
+        <symbol
+          id="i-dots"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="5" cy="12" r="1" />
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="19" cy="12" r="1" />
+        </symbol>
+        <symbol
+          id="i-bin"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+        </symbol>
+        <symbol id="art-0" viewBox="0 0 320 150">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="13"
+            transform="rotate(-28 160 75)"
+          >
+            <path d="M-135 -60q80 80 0 135t0 150" />
+            <path d="M-97 -60q80 80 0 135t0 150" />
+            <path d="M-59 -60q80 80 0 135t0 150" />
+            <path d="M-21 -60q80 80 0 135t0 150" />
+            <path d="M17 -60q80 80 0 135t0 150" />
+            <path d="M55 -60q80 80 0 135t0 150" />
+            <path d="M93 -60q80 80 0 135t0 150" />
+            <path d="M131 -60q80 80 0 135t0 150" />
+            <path d="M169 -60q80 80 0 135t0 150" />
+            <path d="M207 -60q80 80 0 135t0 150" />
+            <path d="M245 -60q80 80 0 135t0 150" />
+            <path d="M283 -60q80 80 0 135t0 150" />
+            <path d="M321 -60q80 80 0 135t0 150" />
+          </g>
+        </symbol>
+        <symbol id="art-1" viewBox="0 0 320 150">
+          <g fill="none" stroke="currentColor" stroke-width="10">
+            <ellipse
+              cx="127"
+              cy="148"
+              rx="18"
+              ry="16"
+              transform="rotate(-24 127 148)"
+            />
+            <ellipse
+              cx="127"
+              cy="148"
+              rx="48"
+              ry="38"
+              transform="rotate(-24 127 148)"
+            />
+            <ellipse
+              cx="127"
+              cy="148"
+              rx="78"
+              ry="60"
+              transform="rotate(-24 127 148)"
+            />
+            <ellipse
+              cx="127"
+              cy="148"
+              rx="108"
+              ry="82"
+              transform="rotate(-24 127 148)"
+            />
+            <ellipse
+              cx="127"
+              cy="148"
+              rx="138"
+              ry="104"
+              transform="rotate(-24 127 148)"
+            />
+            <ellipse
+              cx="127"
+              cy="148"
+              rx="168"
+              ry="126"
+              transform="rotate(-24 127 148)"
+            />
+            <ellipse
+              cx="127"
+              cy="148"
+              rx="198"
+              ry="148"
+              transform="rotate(-24 127 148)"
+            />
+            <ellipse
+              cx="127"
+              cy="148"
+              rx="228"
+              ry="170"
+              transform="rotate(-24 127 148)"
+            />
+            <ellipse
+              cx="127"
+              cy="148"
+              rx="258"
+              ry="192"
+              transform="rotate(-24 127 148)"
+            />
+          </g>
+        </symbol>
+        <symbol id="art-2" viewBox="0 0 320 150">
+          <g fill="currentColor" transform="rotate(-28 160 75)">
+            <ellipse cx="-50" cy="-8" rx="22" ry="12" />
+            <ellipse cx="5" cy="-8" rx="22" ry="12" />
+            <ellipse cx="60" cy="-8" rx="22" ry="12" />
+            <ellipse cx="115" cy="-8" rx="22" ry="12" />
+            <ellipse cx="170" cy="-8" rx="22" ry="12" />
+            <ellipse cx="225" cy="-8" rx="22" ry="12" />
+            <ellipse cx="280" cy="-8" rx="22" ry="12" />
+            <ellipse cx="335" cy="-8" rx="22" ry="12" />
+            <ellipse cx="-31" cy="46" rx="22" ry="12" />
+            <ellipse cx="24" cy="46" rx="22" ry="12" />
+            <ellipse cx="79" cy="46" rx="22" ry="12" />
+            <ellipse cx="134" cy="46" rx="22" ry="12" />
+            <ellipse cx="189" cy="46" rx="22" ry="12" />
+            <ellipse cx="244" cy="46" rx="22" ry="12" />
+            <ellipse cx="299" cy="46" rx="22" ry="12" />
+            <ellipse cx="354" cy="46" rx="22" ry="12" />
+            <ellipse cx="-50" cy="100" rx="22" ry="12" />
+            <ellipse cx="5" cy="100" rx="22" ry="12" />
+            <ellipse cx="60" cy="100" rx="22" ry="12" />
+            <ellipse cx="115" cy="100" rx="22" ry="12" />
+            <ellipse cx="170" cy="100" rx="22" ry="12" />
+            <ellipse cx="225" cy="100" rx="22" ry="12" />
+            <ellipse cx="280" cy="100" rx="22" ry="12" />
+            <ellipse cx="335" cy="100" rx="22" ry="12" />
+            <ellipse cx="-31" cy="154" rx="22" ry="12" />
+            <ellipse cx="24" cy="154" rx="22" ry="12" />
+            <ellipse cx="79" cy="154" rx="22" ry="12" />
+            <ellipse cx="134" cy="154" rx="22" ry="12" />
+            <ellipse cx="189" cy="154" rx="22" ry="12" />
+            <ellipse cx="244" cy="154" rx="22" ry="12" />
+            <ellipse cx="299" cy="154" rx="22" ry="12" />
+            <ellipse cx="354" cy="154" rx="22" ry="12" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#sabor">Saltar al producto</a>
+    <header class="mast">
+      <div class="navwrap">
+        <a class="brand-logo" href="#inicio" aria-label="Kronchos, inicio"
+          ><img
+            src="./public/media/brand/logo-transparente.png"
+            width="954"
+            height="364"
+            alt="Kronchos, chochos tostados"
+        /></a>
+        <nav aria-label="Navegación principal">
+          <a href="#sabor">El sabor</a><a href="#proximos">Próximos sabores</a
+          ><a href="#marca">Quiénes somos</a>
+        </nav>
+        <button
+          class="navcart"
+          data-cart-trigger
+          aria-haspopup="dialog"
+          aria-controls="cart"
+        >
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="#i-bag"></use></svg
+          ><span>Carrito</span><b data-cart-count>0</b>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title" data-reveal>
+            Que suene<br />el <em>krunch.</em>
+          </h1>
+          <p data-reveal>
+            Chochos tostados ecuatorianos con una cobertura dulce que cruje en
+            cada bocado.
+          </p>
+          <div class="hero-actions" data-reveal>
+            <a href="#sabor" class="btn honey-btn"
+              >Elegir mi bolsa
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="#i-arrow"></use></svg></a
+            ><a href="#proximos" class="underlink">Ver próximos sabores</a>
+          </div>
+        </div>
+        <div class="hero-art" data-hero-scene>
+          <svg
+            class="stage-rings"
+            viewBox="0 0 640 480"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse
+                cx="372"
+                cy="254"
+                rx="260"
+                ry="220"
+                transform="rotate(-18 372 254)"
+              />
+              <ellipse
+                cx="372"
+                cy="254"
+                rx="286"
+                ry="245"
+                transform="rotate(-18 372 254)"
+              />
+              <ellipse
+                cx="372"
+                cy="254"
+                rx="313"
+                ry="271"
+                transform="rotate(-18 372 254)"
+              />
+            </g>
+          </svg>
+          <div class="hero-platform">
+            <div class="actor-shadow" aria-hidden="true"></div>
+            <div class="hero-actor" data-hero-float>
+              <div class="hero-pose" data-hero-pose>
+                <img
+                  class="held-pack"
+                  width="351"
+                  height="1030"
+                  src="./public/media/products/bolsa-transparente.png"
+                  alt=""
+                  decoding="async"
+                />
+                <img
+                  class="hero-mascot"
+                  width="513"
+                  height="778"
+                  src="./public/media/brand/personaje-transparente.png"
+                  alt="El personaje de Kronchos saluda y sostiene una bolsa de chochos dulces crocantes."
+                  fetchpriority="high"
+                />
+                <img
+                  class="mascot-glove"
+                  width="513"
+                  height="778"
+                  src="./public/media/brand/personaje-transparente.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="price-seal">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <polygon
+                points="96.00,50.00 96.68,52.62 98.14,55.42 99.10,58.34 98.55,61.08 96.55,63.41 94.13,65.44 92.50,67.60 92.12,70.29 92.40,73.43 92.17,76.50 90.62,78.82 87.88,80.20 84.86,81.15 82.53,82.53 81.15,84.86 80.20,87.88 78.82,90.62 76.50,92.17 73.43,92.40 70.29,92.12 67.60,92.50 65.44,94.13 63.41,96.55 61.08,98.55 58.34,99.10 55.42,98.14 52.62,96.68 50.00,96.00 47.38,96.68 44.58,98.14 41.66,99.10 38.92,98.55 36.59,96.55 34.56,94.13 32.40,92.50 29.71,92.12 26.57,92.40 23.50,92.17 21.18,90.62 19.80,87.88 18.85,84.86 17.47,82.53 15.14,81.15 12.12,80.20 9.38,78.82 7.83,76.50 7.60,73.43 7.88,70.29 7.50,67.60 5.87,65.44 3.45,63.41 1.45,61.08 0.90,58.34 1.86,55.42 3.32,52.62 4.00,50.00 3.32,47.38 1.86,44.58 0.90,41.66 1.45,38.92 3.45,36.59 5.87,34.56 7.50,32.40 7.88,29.71 7.60,26.57 7.83,23.50 9.38,21.18 12.12,19.80 15.14,18.85 17.47,17.47 18.85,15.14 19.80,12.12 21.18,9.38 23.50,7.83 26.57,7.60 29.71,7.88 32.40,7.50 34.56,5.87 36.59,3.45 38.92,1.45 41.66,0.90 44.58,1.86 47.38,3.32 50.00,4.00 52.62,3.32 55.42,1.86 58.34,0.90 61.08,1.45 63.41,3.45 65.44,5.87 67.60,7.50 70.29,7.88 73.43,7.60 76.50,7.83 78.82,9.38 80.20,12.12 81.15,15.14 82.53,17.47 84.86,18.85 87.88,19.80 90.62,21.18 92.17,23.50 92.40,26.57 92.12,29.71 92.50,32.40 94.13,34.56 96.55,36.59 98.55,38.92 99.10,41.66 98.14,44.58 96.68,47.38"
+              />
+            </svg>
+            <div>
+              <strong data-unit-price>$1,25</strong><span>POR BOLSA</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="facts">
+        <div>
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="#i-pin"></use>
+          </svg>
+          Ecuador
+        </div>
+        <div>
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="#i-bean"></use>
+          </svg>
+          Chochos tostados
+        </div>
+        <div>
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="#i-weight"></use>
+          </svg>
+          30 g por bolsa
+        </div>
+      </div>
+      <section
+        class="section product-section"
+        id="sabor"
+        tabindex="-1"
+        aria-labelledby="sabor-title"
+      >
+        <div class="product-layout">
+          <figure class="pack-board" data-reveal data-spring>
+            <div class="board-graphic" aria-hidden="true">
+              <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+                <use href="#art-1" />
+              </svg>
+            </div>
+            <div class="pack-print" data-spring-layer>
+              <img
+                src="./public/media/products/bolsa-transparente.png"
+                width="351"
+                height="1030"
+                alt="Empaque oficial de Kronchos dulces crocantes, 30 gramos"
+              />
+            </div>
+            <figcaption>Bolsa individual <span>30 g</span></figcaption>
+          </figure>
+          <div class="product-copy">
+            <h2 id="sabor-title" data-reveal>
+              Dulces<br /><em>crocantes.</em>
+            </h2>
+            <p data-reveal>
+              El sabor original de Kronchos: chochos tostados con cobertura
+              dulce, en una bolsa de 30 g para llevar.
+            </p>
+            <div class="price-line" data-reveal>
+              <strong data-unit-price>$1,25</strong><span>por bolsa</span>
+            </div>
+            <div class="buy-controls">
+              <div class="qty" role="group" aria-label="Cantidad de bolsas">
+                <button aria-label="Reducir cantidad" data-buy-minus>
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#i-minus"></use>
+                  </svg></button
+                ><output data-buy-qty aria-label="Cantidad seleccionada"
+                  >1</output
+                ><button aria-label="Aumentar cantidad" data-buy-plus>
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#i-plus"></use>
+                  </svg>
+                </button>
+              </div>
+              <button class="btn buy-btn" data-add>
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="#i-bag"></use></svg
+                ><span data-add-label>Añadir al carrito</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="future" id="proximos" aria-labelledby="future-title">
+        <div class="section">
+          <div class="section-heading">
+            <h2 id="future-title">Próximos sabores<span>.</span></h2>
+          </div>
+          <div class="coming-grid">
+            <article class="upcoming-tile flavor-limon" data-reveal data-spring>
+              <div class="flavor-window" aria-hidden="true">
+                <div class="flavor-photo" data-spring-layer>
+                  <img
+                    src="./public/media/editorial/afiche-sabores.webp"
+                    width="1280"
+                    height="773"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div class="tile-foot">
+                <h3>Sal y limón</h3>
+                <span>Próximamente</span>
+              </div>
+            </article>
+            <article class="upcoming-tile flavor-aji" data-reveal data-spring>
+              <div class="flavor-window" aria-hidden="true">
+                <div class="flavor-photo" data-spring-layer>
+                  <img
+                    src="./public/media/editorial/afiche-sabores.webp"
+                    width="1280"
+                    height="773"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div class="tile-foot">
+                <h3>Sal, limón y ají</h3>
+                <span>Próximamente</span>
+              </div>
+            </article>
+            <article
+              class="upcoming-tile flavor-chocolate"
+              data-reveal
+              data-spring
+            >
+              <div class="flavor-window" aria-hidden="true">
+                <div class="flavor-photo" data-spring-layer>
+                  <img
+                    src="./public/media/editorial/afiche-sabores.webp"
+                    width="1280"
+                    height="773"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div class="tile-foot">
+                <h3>Chocolate 50 % cacao</h3>
+                <span>Próximamente</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="marca" class="brand-story section">
+        <div class="brand-ticket" data-reveal>
+          <div class="character-frame" data-character>
+            <img
+              src="./public/media/brand/personaje-transparente.png"
+              width="513"
+              height="778"
+              alt="Personaje oficial de Kronchos con los brazos levantados"
+            />
+          </div>
+        </div>
+        <div>
+          <h2>Quiénes <em>Somos.</em></h2>
+          <p>
+            Kronchos es un producto de PROCEGRAM. Conoce a su propietaria y los
+            cuatro sabores que le dan su toque al chocho ecuatoriano.
+          </p>
+          <a class="underlink" href="./quienes-somos.html"
+            >Conoce a Kronchos
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="#i-arrow"></use></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="navwrap">
+        <b>Kronchos</b><span>2026 Kronchos. Todos los derechos reservados.</span
+        ><a href="#inicio">Volver al inicio</a>
+      </div>
+    </footer>
+    <dialog id="cart" aria-labelledby="cart-title">
+      <div class="cart-inner">
+        <div class="cart-head">
+          <h2 id="cart-title" tabindex="-1">Tu carrito</h2>
+          <button data-cart-close aria-label="Cerrar carrito">
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="#i-close"></use>
+            </svg>
+          </button>
+        </div>
+        <div data-cart-empty class="empty">
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="#i-bag"></use>
+          </svg>
+          <h3>Tu carrito está vacío</h3>
+          <a href="#sabor" class="btn buy-btn" data-cart-browse
+            >Elegir mi bolsa
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="#i-arrow"></use></svg
+          ></a>
+        </div>
+        <div data-cart-filled hidden>
+          <div class="cart-item">
+            <img
+              src="./public/media/products/bolsa-transparente.png"
+              width="351"
+              height="1030"
+              alt="Bolsa de chochos dulces crocantes"
+            />
+            <div>
+              <h3>Dulces crocantes</h3>
+              <p>30 g · <span data-unit-price>$1,25</span> por bolsa</p>
+              <div class="qty">
+                <button aria-label="Quitar una bolsa" data-line-minus>
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#i-minus"></use>
+                  </svg></button
+                ><output data-line-qty aria-label="Bolsas en el carrito"
+                  >1</output
+                ><button aria-label="Sumar una bolsa" data-line-plus>
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#i-plus"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <button class="remove" data-line-remove>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="#i-bin"></use>
+            </svg>
+            Eliminar
+          </button>
+          <div class="subtotal">
+            <span>Subtotal</span><strong data-subtotal>$0,00</strong>
+          </div>
+          <button class="btn buy-btn" type="button" data-checkout-start>
+            Finalizar compra
+          </button>
+          <button class="checkout-secondary" type="button" data-cart-close>
+            Seguir comprando
+          </button>
+        </div>
+        <section
+          class="checkout"
+          data-checkout
+          hidden
+          aria-labelledby="cart-title"
+        >
+          <button type="button" class="checkout-back" data-checkout-back>
+            <svg
+              class="icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 12H4m6-6-6 6 6 6" />
+            </svg>
+            Volver al carrito
+          </button>
+          <div class="checkout-order">
+            <h3>Tu pedido</h3>
+            <p data-checkout-product></p>
+            <p data-checkout-units></p>
+            <div class="checkout-total">
+              <span>Total a cancelar</span
+              ><strong data-checkout-total>$0,00</strong>
+            </div>
+          </div>
+          <fieldset class="payment-options">
+            <legend>¿Cómo quieres pagar?</legend>
+            <label
+              ><input type="radio" name="payment" value="Deuna" checked />
+              Deuna</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="payment"
+                value="Transferencia Bancaria"
+              />
+              Transferencia Bancaria</label
+            >
+          </fieldset>
+          <div class="proof-note">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="m9 14 6.3-6.3a2 2 0 0 1 2.8 2.8l-7.7 7.7a4 4 0 1 1-5.7-5.7l8-8a5.5 5.5 0 0 1 7.8 7.8l-8.2 8.2"
+              />
+            </svg>
+            <div>
+              <strong>Comprobante de pago</strong>
+              <p>
+                Pide los datos de pago en el chat. Cuando hayas pagado, adjunta
+                allí una captura del comprobante para su validación.
+              </p>
+            </div>
+          </div>
+          <p class="checkout-explanation">
+            Se abrirá WhatsApp con tu pedido, el total y el método de pago.
+            Revisa el mensaje y envíalo a <bdi>+593 983665962</bdi>.
+          </p>
+          <p role="status" class="checkout-change" data-checkout-status></p>
+          <a
+            class="btn buy-btn"
+            data-checkout-whatsapp
+            target="_blank"
+            rel="noopener noreferrer"
+            >Continuar en WhatsApp
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </section>
+      </div>
+    </dialog>
+    <div
+      class="toast"
+      data-status
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+/* Pixel coordinates of the three food illustrations in the original 1280 × 773 poster. */
+.flavor-limon {
+  --crop-x: 55;
+  --crop-y: 144;
+  --crop-width: 287;
+  --bg: #355b2c;
+  --fg: var(--cream);
+}
+.flavor-aji {
+  --crop-x: 355;
+  --crop-y: 165;
+  --crop-width: 263;
+  --bg: var(--terra);
+  --fg: var(--cream);
+}
+.flavor-chocolate {
+  --crop-x: 652;
+  --crop-y: 165;
+  --crop-width: 263;
+  --bg: var(--cocoa);
+  --fg: var(--cream);
+}
+.flavor-window {
+  overflow: hidden;
+  background: #a6c84a;
+}
+.flavor-photo {
+  position: relative;
+  aspect-ratio: 1.15;
+  overflow: hidden;
+}
+.flavor-photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(128000% / var(--crop-width));
+  max-width: none;
+  height: auto;
+  transform: translate(
+    calc(-100% * var(--crop-x) / 1280),
+    calc(-100% * var(--crop-y) / 773)
+  );
+}
+.future .tile-foot {
+  display: grid;
+  gap: 5px;
+  padding: 17px 20px;
+}
+.future .tile-foot h3 {
+  font-size: clamp(21px, 2.1vw, 30px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+@media (max-width: 620px) {
+  .future .upcoming-tile {
+    grid-template-columns: 35% minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .flavor-window {
+    align-content: center;
+  }
+  .future .tile-foot {
+    padding: 10px 14px;
+    align-content: center;
+  }
+}

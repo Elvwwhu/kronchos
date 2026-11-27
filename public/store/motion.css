@@ -1,0 +1,251 @@
+:root {
+  --motion-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --reveal-delay: 0ms;
+}
+.mascot-glove {
+  display: none;
+}
+
+/* Elements stay readable before the script initializes and if JS is disabled. */
+html[data-motion="on"][data-intro-active] .hero-copy > [data-reveal] {
+  animation-play-state: paused;
+}
+:where(html[data-motion="on"]) .hero-copy > [data-reveal] {
+  animation: kronchos-arrive 480ms var(--motion-out) var(--reveal-delay)
+    backwards;
+}
+:where(html[data-motion="on"]) .hero-copy > [data-reveal]:nth-child(2) {
+  --reveal-delay: 50ms;
+}
+:where(html[data-motion="on"]) .hero-copy > [data-reveal]:nth-child(3) {
+  --reveal-delay: 100ms;
+}
+:where(html[data-motion="on"]) .hero-welcomed .hero-platform {
+  animation: kronchos-actor-entrance 570ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+:where(html[data-motion="on"]) .hero-welcomed .actor-shadow {
+  animation: kronchos-shadow 2.3s ease-in-out infinite alternate paused;
+}
+:where(html[data-motion="on"]) [data-hero-float] {
+  animation: kronchos-breathe 2.3s ease-in-out infinite alternate paused;
+  transform-origin: 50% 85%;
+}
+:where(html[data-motion="on"]) .hero-welcomed .held-pack {
+  animation: kronchos-pack-swing 2.3s ease-in-out -0.18s infinite alternate
+    paused;
+}
+/* Both layers are the original sprite. The cuff passes behind the glove
+     and the opposite hand keeps the package fixed at its top seal. */
+@supports (clip-path: polygon(0 0, 100% 0, 0 100%)) {
+  :where(html[data-motion="on"]) .hero-welcomed .hero-mascot {
+    clip-path: polygon(0 24.5%, 33% 24.5%, 33% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  :where(html[data-motion="on"]) .hero-welcomed .mascot-glove {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(0 0, 33% 0, 33% 24.8%, 0 24.8%);
+    transform-origin: 10.5% 24.3%;
+    animation: kronchos-wave 4.6s ease-in-out infinite paused;
+    pointer-events: none;
+  }
+}
+:where(html[data-motion="on"])
+  .hero-in-motion
+  :is([data-hero-float], .held-pack, .mascot-glove, .actor-shadow) {
+  animation-play-state: running;
+}
+:where(html[data-motion="on"]) [data-hero-pose] {
+  transform-origin: 50% 83%;
+}
+:where(html[data-motion="on"]) [data-reveal].arriving {
+  animation: kronchos-arrive 290ms var(--motion-out) var(--reveal-delay)
+    backwards;
+}
+:where(html[data-motion="on"]) [data-character].greeting {
+  transform-origin: 50% 85%;
+  animation: kronchos-greeting 1.55s cubic-bezier(0.45, 0, 0.3, 1);
+}
+:where(html[data-motion="on"]) button:not(:disabled),
+:where(html[data-motion="on"]) a[data-press] {
+  transition: scale 140ms var(--motion-out);
+}
+:where(html[data-motion="on"]) button:not(:disabled):active,
+:where(html[data-motion="on"]) a[data-press]:active {
+  scale: 0.97;
+  transition-duration: 90ms;
+}
+:where(html[data-motion="on"]) [data-cart-trigger].receiving {
+  scale: 1.055;
+}
+
+@keyframes kronchos-breathe {
+  from {
+    translate: -2px 1px;
+    rotate: -1.1deg;
+  }
+  to {
+    translate: 2px -6px;
+    rotate: 1.3deg;
+  }
+}
+/* Keep the mascot visibly alive without a large entrance or whole-body travel. */
+@media (prefers-reduced-motion: reduce) {
+  :where(html[data-motion="on"]) .hero-copy > [data-reveal],
+  :where(html[data-motion="on"]) [data-reveal].arriving,
+  :where(html[data-motion="on"]) .hero-welcomed .hero-platform {
+    animation-name: kronchos-soft-arrival;
+  }
+  :where(html[data-motion="on"]) [data-character].greeting {
+    animation-name: kronchos-soft-greeting;
+  }
+  :where(html[data-motion="on"]) [data-hero-float] {
+    animation-name: kronchos-soft-sway;
+  }
+  html[data-motion="on"] {
+    scroll-behavior: auto;
+  }
+}
+@keyframes kronchos-soft-arrival {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes kronchos-soft-sway {
+  from {
+    rotate: -0.4deg;
+  }
+  to {
+    rotate: 0.6deg;
+  }
+}
+@keyframes kronchos-soft-greeting {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  40% {
+    rotate: -2deg;
+  }
+  75% {
+    rotate: 1deg;
+  }
+}
+@keyframes kronchos-wave {
+  0%,
+  65%,
+  100% {
+    rotate: 0deg;
+  }
+  15% {
+    rotate: -11deg;
+  }
+  28% {
+    rotate: 7deg;
+  }
+  41% {
+    rotate: -8deg;
+  }
+  54% {
+    rotate: 3deg;
+  }
+}
+@keyframes kronchos-pack-swing {
+  from {
+    rotate: -14.5deg;
+  }
+  to {
+    rotate: -10deg;
+  }
+}
+
+@keyframes kronchos-shadow {
+  from {
+    scale: 1;
+    opacity: 0.24;
+  }
+  to {
+    scale: 0.78;
+    opacity: 0.16;
+  }
+}
+@keyframes kronchos-actor-entrance {
+  from {
+    transform: translateY(24px) scale(0.94);
+    opacity: 0.52;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes kronchos-arrive {
+  from {
+    opacity: 0.48;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* A finite double nod on arrival. Each visitor can replay it by interacting. */
+@keyframes kronchos-greeting {
+  0%,
+  85%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  17% {
+    rotate: -7deg;
+    translate: 0 -8px;
+  }
+  35% {
+    rotate: 4deg;
+    translate: 0 -3px;
+  }
+  53% {
+    rotate: -4deg;
+    translate: 0 -5px;
+  }
+  70% {
+    rotate: 1.5deg;
+    translate: 0 -1px;
+  }
+}
+
+.kronchos-flying-bean,
+.kronchos-cart-marker {
+  position: fixed;
+  z-index: 2147483646;
+  width: 36px;
+  height: 32px;
+  margin: -16px 0 0 -18px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgb(76 40 10 / 0.28));
+  pointer-events: none;
+}
+
+.kronchos-cart-marker {
+  width: 44px;
+  height: 40px;
+  margin: -20px 0 0 -22px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #f5bd52;
+}
+
+/* Confirmation stays noticeable with all spatial motion suppressed. */
+[data-cart-trigger].receiving [data-cart-count] {
+  background-color: #fff8ef;
+  color: #593822;
+  outline: 2px solid #f5bd52;
+}

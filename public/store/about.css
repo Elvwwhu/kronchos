@@ -1,0 +1,117 @@
+.about-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.about-page main {
+  flex: 1;
+}
+.about-page .mast .navwrap {
+  display: flex;
+  min-height: 74px;
+  padding-block: 4px;
+}
+.about-opening {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: var(--terra);
+  color: var(--cream);
+}
+.about-copy {
+  padding: clamp(40px, 5.5vw, 80px) 8% clamp(40px, 5.5vw, 80px)
+    max(5vw, calc((100vw - 1280px) / 2));
+  align-self: center;
+}
+.about-copy h1 {
+  font-size: clamp(64px, 7vw, 100px);
+  line-height: 0.94;
+}
+.about-copy h1 em {
+  color: #ffce74;
+}
+.about-copy p {
+  margin: 20px 0 24px;
+  max-width: 37ch;
+  font-size: clamp(17px, 1.4vw, 21px);
+}
+.about-poster {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: clamp(24px, 4.5vw, 72px);
+  background: #e6edb9;
+  color: #354822;
+}
+.about-poster img {
+  width: 100%;
+  height: auto;
+}
+.about-poster a {
+  display: block;
+  transform: rotate(-2deg);
+  box-shadow: 3px 8px 18px rgb(41 32 25 / 18%);
+}
+.about-poster figcaption {
+  font-weight: 650;
+  font-size: 14px;
+}
+.about-story-copy p + p {
+  margin-top: 14px;
+}
+.about-story-copy .underlink {
+  margin-top: 12px;
+  color: var(--terra);
+}
+.about-contact {
+  background: #e6edb9;
+  color: #354822;
+}
+.about-contact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 26px;
+  padding-block: clamp(28px, 4vw, 56px);
+}
+.about-contact h2 {
+  font-size: clamp(28px, 3.2vw, 43px);
+}
+.about-contact p {
+  margin-top: 8px;
+}
+.about-contact a {
+  font-variant-numeric: tabular-nums;
+}
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.about-story h2 {
+  font-size: clamp(36px, 4.5vw, 62px);
+}
+.about-story h2 span {
+  color: var(--terra);
+}
+.about-story p {
+  max-width: 42ch;
+  color: var(--cocoa);
+  font-size: 18px;
+}
+@media (max-width: 620px) {
+  .about-opening {
+    grid-template-columns: 1fr;
+  }
+  .about-copy {
+    padding: 34px 18px;
+  }
+  .about-poster {
+    padding: 28px 22px 18px;
+  }
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
