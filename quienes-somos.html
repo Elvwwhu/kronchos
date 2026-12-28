@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="es-EC">
+<html lang="es-EC" data-motion="on">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fff8ef" />
     <meta
       name="description"
-      content="Conoce a Kronchos, la marca de chochos tostados ecuatorianos de cobertura dulce y crocante."
+      content="Conoce a PROCEGRAM, la empresa ecuatoriana detrás de Kronchos. Descubre sus cuatro sabores de chochos tostados y encuentra el contacto de la empresa."
     />
-    <title>Quiénes Somos | Kronchos</title>
+    <title>Quiénes somos | Kronchos y PROCEGRAM en Ecuador</title>
     <link
       rel="icon"
       type="image/png"
@@ -16,6 +16,8 @@
     />
     <link rel="stylesheet" href="./public/store/store.css" />
     <link rel="stylesheet" href="./public/store/about.css" />
+    <link rel="stylesheet" href="./public/store/motion.css" />
+    <script defer src="./public/store/motion.js"></script>
   </head>
   <body id="inicio" class="about-page">
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -48,7 +50,7 @@
     </header>
     <main id="contenido" tabindex="-1">
       <section class="about-opening" aria-labelledby="quienes-title">
-        <div class="about-copy">
+        <div class="about-copy" data-reveal>
           <h1 id="quienes-title">Quiénes<br /><em>Somos.</em></h1>
           <p>
             Kronchos es un producto de PROCEGRAM, la empresa de Rosa Susana
@@ -56,45 +58,44 @@
             ecuatorianos, desde la mezcla con sal y limón hasta la cobertura
             dulce y crocante.
           </p>
-          <a class="btn honey-btn" href="./index.html#sabor"
-            >Descubre el sabor dulce</a
+          <a class="btn honey-btn" href="./index.html#sabores"
+            >Elegir mis sabores</a
           >
         </div>
-        <figure class="about-poster">
-          <a
-            href="./public/media/editorial/afiche-sabores.webp"
-            aria-label="Ver el afiche de sabores de Kronchos a tamaño completo"
-          >
-            <img
-              src="./public/media/editorial/afiche-sabores.webp"
-              width="1280"
-              height="773"
-              alt="Afiche original de Kronchos con los chochos de sal y limón, sal con limón y ají, chocolate 50 % cacao y dulce."
-            />
-          </a>
-          <figcaption>El afiche de nuestros cuatro sabores.</figcaption>
+        <figure class="about-collection" data-reveal>
+          <img
+            src="./public/media/editorial/coleccion-empaques-720.webp"
+            srcset="./public/media/editorial/coleccion-empaques-720.webp 720w,
+              ./public/media/editorial/coleccion-empaques-960.webp 960w,
+              ./public/media/editorial/coleccion-empaques-1440.webp 1440w"
+            sizes="(max-width: 620px) 100vw, 47vw"
+            width="1440"
+            height="900"
+            decoding="async"
+            alt="Los cuatro envases Kronchos, de izquierda a derecha, en naranja dulce, verde limón, rojo ají y marrón chocolate."
+          />
+          <figcaption>Dulce crocante · Sal y limón · Sal, limón y ají · Chocolate 50 % cacao</figcaption>
         </figure>
       </section>
       <section class="about-story section" aria-labelledby="historia">
         <h2 id="historia">Del limón<br />al cacao<span>.</span></h2>
-        <div class="about-story-copy">
+        <div class="about-story-copy" data-reveal>
           <p>
             Si te gusta el toque ácido, hay chochos con sal y limón. Si buscas
             picante, a esa misma combinación se suma el ají. Para los amantes
             del chocolate, el chocho lleva una cobertura con 50 % de cacao.
           </p>
           <p>
-            El cuarto sabor es el dulce crocante de la bolsa de 30 g. El
-            personaje que te la acerca en la tienda es el mismo que sonríe desde
-            el logo del afiche.
+            La bolsa dulce se reconoce por el naranja y los cubos de la cobertura.
+            La de chocolate contiene 25 g. Las otras tres presentaciones llevan 30 g.
           </p>
-          <a class="underlink" href="./index.html#proximos"
-            >Ver los próximos sabores</a
+          <a class="underlink" href="./index.html#sabores"
+            >Ver los cuatro sabores</a
           >
         </div>
       </section>
       <section class="about-contact" aria-labelledby="contacto-procegram">
-        <div class="section about-contact-inner">
+        <div class="section about-contact-inner" data-reveal>
           <div>
             <h2 id="contacto-procegram">Contacto de PROCEGRAM</h2>
             <p>Rosa Susana Galarza Ibarra · Propietaria</p>
