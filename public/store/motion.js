@@ -5,58 +5,51 @@
   const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
 
   function greet(el) {
-    el.classList.add("greeting");
+    if (!reduced.matches) el.classList.add("greeting");
   }
 
   function setupEntrances() {
-    const targets = document.querySelectorAll(
-      "[data-reveal], [data-character]",
-    );
-    const pending = new Set(targets);
-    function reveal(elements) {
-      let order = 0;
-      for (const el of elements) {
-        if (!pending.delete(el)) continue;
-        observer?.unobserve(el);
-        // Hero copy starts in the CSS at first paint, even on a slow script load.
-        if (el.hasAttribute("data-reveal") && !el.closest(".hero-copy")) {
-          el.style.setProperty(
-            "--reveal-delay",
-            Math.min(order++, 3) * 35 + "ms",
-          );
-          el.classList.add("arriving");
-        }
-        if (el.hasAttribute("data-character")) greet(el);
+    const pending = new Set(document.querySelectorAll("[data-reveal], [data-character]"));
+    let observer;
+    function enter(element, order = 0, animate = true) {
+      if (!pending.delete(element)) return;
+      observer?.unobserve(element);
+      element.classList.remove("awaiting-view");
+      if (!animate || reduced.matches) return;
+      if (element.hasAttribute("data-reveal")) {
+        element.style.setProperty("--reveal-delay", Math.min(order, 3) * 35 + "ms");
+        element.classList.add("arriving");
       }
+      if (element.hasAttribute("data-character")) greet(element);
     }
-    const observer =
-      "IntersectionObserver" in window
-        ? new IntersectionObserver(
-            (entries) => {
-              reveal(
-                entries
-                  .filter((entry) => entry.isIntersecting)
-                  .map((entry) => entry.target),
-              );
-            },
-            { threshold: 0.025 },
-          )
-        : null;
-    // Check the first viewport synchronously; the observer deals with later rows.
-    reveal([...pending].filter((el) => inViewport(el.getBoundingClientRect())));
-    if (observer) pending.forEach((el) => observer.observe(el));
-    else reveal([...pending]);
-
+    if ("IntersectionObserver" in window && !reduced.matches) {
+      observer = new IntersectionObserver((entries) => {
+        entries.filter(entry => entry.isIntersecting)
+          .forEach((entry, index) => enter(entry.target, index));
+      }, { rootMargin: "0px 0px -8% 0px" });
+      for (const element of pending) {
+        if (inViewport(element.getBoundingClientRect())) enter(element);
+        else {
+          element.classList.add("awaiting-view");
+          observer.observe(element);
+        }
+      }
+      document.addEventListener("focusin", (event) => {
+        for (const ancestor of pending) {
+          if (ancestor.contains(event.target)) enter(ancestor, 0, false);
+        }
+      });
+      reduced.addEventListener("change", () => {
+        if (reduced.matches) pending.forEach(element => enter(element, 0, false));
+      });
+    }
     document.addEventListener("animationend", (event) => {
       if (
         event.animationName === "kronchos-arrive" ||
-        event.animationName === "kronchos-soft-arrival"
+        event.animationName === "shelf-arrive"
       )
         event.target.classList.remove("arriving");
-      if (
-        event.animationName === "kronchos-greeting" ||
-        event.animationName === "kronchos-soft-greeting"
-      )
+      if (event.animationName === "kronchos-greeting")
         event.target.classList.remove("greeting");
     });
     document.querySelectorAll("[data-character]").forEach((el) => {
@@ -177,10 +170,7 @@
     if (!float || !pose) return;
 
     let inView = inViewport(scene.getBoundingClientRect());
-    const active = () =>
-      inView &&
-      !document.hidden &&
-      !document.documentElement.hasAttribute("data-intro-active");
+    const active = () => inView && !document.hidden && !reduced.matches;
     const resetTilt = setupSpring(scene, pose, active);
 
     function update() {
@@ -190,7 +180,6 @@
       if (running) scene.classList.add("hero-welcomed");
       else resetTilt();
     }
-    document.addEventListener("kronchos:intro-end", update);
     reduced.addEventListener("change", update);
     function syncViewport() {
       inView = inViewport(scene.getBoundingClientRect());
@@ -206,8 +195,6 @@
     } else {
       inView = true;
     }
-    // The intro owns the handoff. Each sprite paints into its moving layer as
-    // soon as the browser has it; a delayed image cannot freeze the whole scene.
     update();
   }
 
@@ -280,7 +267,7 @@
     }
     function launch(from) {
       cleanup();
-      if (!Element.prototype.animate) {
+      if (reduced.matches || !Element.prototype.animate) {
         receive();
         return;
       }
@@ -306,19 +293,9 @@
         document.body.append(fallback);
       }
       const source = from?.getBoundingClientRect();
-      const start = reduced.matches
-        ? centerInView({
-            left: dest.x - 12,
-            top: dest.y + 16,
-            width: 0,
-            height: 0,
-          })
-        : source?.width
-          ? centerInView(source)
-          : {
-              x: Math.min(innerWidth - 20, Math.max(20, innerWidth / 2)),
-              y: innerHeight - 44,
-            };
+      const start = source?.width
+        ? centerInView(source)
+        : { x: Math.max(20, innerWidth / 2), y: innerHeight - 44 };
       const dx = dest.x - start.x;
       const dy = dest.y - start.y;
       // Sample a quadratic curve so the bean follows an arc even on mobile.
@@ -336,7 +313,7 @@
         const y = a * cy + t * t * dy;
         const scale = 1 - 0.4 * t * t;
         return {
-          transform: `translate3d(${x}px,${y}px,0) rotate(${reduced.matches ? -12 : -24 + t * 98}deg) scale(${scale})`,
+          transform: `translate3d(${x}px,${y}px,0) rotate(${-24 + t * 98}deg) scale(${scale})`,
         };
       });
       bean = flightIcon("flying-bean");
@@ -360,7 +337,84 @@
     );
   }
 
+  // Crossings and focus changes drive the captions. No per-frame scroll listener.
+  function setupEditorial() {
+    const shelf = document.querySelector(".shop");
+    const caption = shelf?.querySelector("[data-guide-caption]");
+    if (!caption) return;
+    const mast = document.querySelector(".mast");
+    function measureMast() {
+      document.documentElement.style.setProperty("--mast-height", mast.offsetHeight + "px");
+    }
+    measureMast();
+    if ("ResizeObserver" in window) new ResizeObserver(measureMast).observe(mast);
+    else window.addEventListener("resize", measureMast, { passive: true });
+
+    const cards = [...shelf.querySelectorAll("[data-caption]")];
+    const links = [...shelf.querySelectorAll(".flavor-index a")];
+    let bubbleAnimation;
+    function cue(card) {
+      const pose = card.dataset.pose;
+      if (shelf.dataset.pose === pose) return;
+      shelf.dataset.pose = pose;
+      caption.textContent = card.dataset.caption;
+      links.forEach(link => {
+        if (link.hash === "#" + card.id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      bubbleAnimation?.cancel();
+      if (!reduced.matches && caption.animate && !document.hidden) {
+        bubbleAnimation = caption.animate([
+          { opacity: .54, transform: "translateY(4px) scale(.96)" },
+          { opacity: 1, transform: "translateY(-1px) scale(1.025)", offset: .72 },
+          { opacity: 1, transform: "none" },
+        ], { duration: 225, easing: "cubic-bezier(.22,.78,.22,1)" });
+      }
+    }
+    const visible = new Set();
+    function chooseVisible() {
+      if (!visible.size) return;
+      const target = innerHeight * .48;
+      const chosen = [...visible].sort((a, b) => {
+        const distance = (el) => {
+          const rect = el.getBoundingClientRect();
+          return Math.abs(rect.top + rect.height / 2 - target);
+        };
+        return distance(a) - distance(b) || cards.indexOf(a) - cards.indexOf(b);
+      })[0];
+      cue(chosen);
+    }
+    for (const card of cards) {
+      card.addEventListener("focusin", () => cue(card));
+      card.addEventListener("pointerenter", (event) => {
+        if (fineHover.matches && event.pointerType !== "touch") cue(card);
+      });
+    }
+    const planes = [shelf, document.querySelector(".brand-ticket")].filter(Boolean);
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) entry.target.classList.toggle("is-inview", entry.isIntersecting);
+      });
+      planes.forEach(el => observer.observe(el));
+      const tracker = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        chooseVisible();
+      }, { threshold: [0, .25, .5, .75, 1] });
+      cards.forEach(el => tracker.observe(el));
+    } else {
+      planes.forEach(el => el.classList.add("is-inview"));
+    }
+    reduced.addEventListener("change", () => bubbleAnimation?.cancel());
+    const syncVisibility = () => document.documentElement.toggleAttribute("data-document-hidden", document.hidden);
+    document.addEventListener("visibilitychange", syncVisibility);
+    syncVisibility();
+  }
+
   function init() {
+    setupEditorial();
     setupEntrances();
     document
       .querySelectorAll("[data-spring]")
@@ -369,7 +423,14 @@
     const cart = document.querySelector("[data-cart-trigger]");
     if (cart) setupCartMotion(cart);
   }
-  if (document.readyState === "loading")
+  // Spend the hero entrance as the iris reveals the live shop. Deep links and
+  // restored pages start at their actual viewport without replaying the film.
+  const reloading = performance.getEntriesByType("navigation")[0]?.type === "reload";
+  if (document.documentElement.dataset.opening === "logo")
+    document.addEventListener("kronchos:opening-reveal", init, { once: true });
+  else if (reloading && document.readyState !== "complete")
+    window.addEventListener("pageshow", init, { once: true });
+  else if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

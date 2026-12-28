@@ -1,116 +1,24 @@
-/* The storefront is the default; only the early capability check enables the curtain. */
-.store-intro {
-  display: none;
-  --intro-duration: 3000ms;
-}
-
-html[data-intro-active] .store-intro {
-  display: block !important;
+/* The shop owns its normal layout from the first paint. Only the opening film
+   sits above it, so the handoff never scrolls or shifts the page. */
+.brand-cover { display: none; }
+html[data-opening] .brand-cover {
+  display: block;
   position: fixed;
-  z-index: 100;
   inset: 0;
+  z-index: 12;
   overflow: hidden;
-  pointer-events: none;
-  isolation: isolate;
+  overscroll-behavior: contain;
 }
-
-.store-intro__art {
-  position: absolute;
-  inset: 0;
+.brand-film {
+  display: block;
+  width: 100%;
+  height: 100%;
+  forced-color-adjust: none;
+  shape-rendering: geometricPrecision;
+}
+.opening-wordmark {
   overflow: visible;
 }
-
-.store-intro__logo {
-  position: absolute;
-  left: 50%;
-  bottom: calc(41% + 38px);
-  width: clamp(168px, 33vw, 378px);
-  height: auto;
-  translate: -50% 0;
-}
-
-.store-intro__aperture {
-  transform-origin: 0 0;
-}
-
-.store-intro.is-opening .store-intro__logo {
-  animation: intro-mark-out 850ms 900ms cubic-bezier(0.4, 0, 0.7, 0.2) both;
-}
-
-.store-intro.is-opening .store-intro__kernel {
-  animation: intro-ink-out 400ms 1340ms ease-out both;
-}
-
-.store-intro.is-opening .store-intro__aperture {
-  animation: intro-open var(--intro-duration)
-    cubic-bezier(0.55, 0.04, 0.4, 0.98) both;
-}
-
-@keyframes intro-mark-out {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-12px) scale(1.07);
-  }
-}
-
-@keyframes intro-ink-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes intro-open {
-  0% {
-    transform: scale(1) rotate(-5deg);
-  }
-  32% {
-    transform: scale(1.22) rotate(-12deg);
-  }
-  52% {
-    transform: scale(2.6) rotate(-4deg);
-  }
-  100% {
-    transform: scale(var(--aperture-scale)) rotate(9deg);
-  }
-}
-
-/* Keep the same seed-shaped reveal with a stationary logo and no rotation. */
-@media (prefers-reduced-motion: reduce) {
-  .store-intro.is-opening .store-intro__logo {
-    animation: intro-logo-fade 800ms 760ms ease-out both;
-  }
-  .store-intro.is-opening .store-intro__aperture {
-    animation: intro-open-soft var(--intro-duration) ease-in-out both;
-  }
-}
-
-@keyframes intro-logo-fade {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@keyframes intro-open-soft {
-  0%,
-  28% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  57% {
-    transform: scale(4);
-    opacity: 0.93;
-  }
-  100% {
-    transform: scale(var(--aperture-scale));
-    opacity: 0;
-  }
+@media print {
+  html[data-opening] .brand-cover { display: none; }
 }

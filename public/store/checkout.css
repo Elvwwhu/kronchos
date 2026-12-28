@@ -32,10 +32,12 @@
   font-size: 22px;
 }
 
-.checkout-order p + p {
-  color: var(--cocoa);
-  font-size: 15px;
-}
+.order-summary { display: grid; gap: 10px; }
+.order-summary li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.order-summary li > div { display: grid; gap: 2px; }
+.order-summary span { color: var(--cocoa); font-size: 14px; }
+.order-summary b { overflow-wrap: anywhere; text-align: right; }
+.detail-status:empty { display: none; }
 
 .checkout-total {
   display: flex;

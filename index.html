@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#FFF8EF" />
-    <title>Kronchos | Chochos dulces crocantes</title>
+    <title>Chochos tostados ecuatorianos en cuatro sabores | Kronchos</title>
     <meta
       name="description"
-      content="Chochos tostados ecuatorianos con cobertura dulce y crocante. Elige tus bolsas de 30 g a $1,25 cada una."
+      content="Elige entre cuatro sabores de chochos tostados Kronchos a $1,25 por bolsa. Arma tu pedido y coordina el pago por WhatsApp."
     />
     <link
       rel="icon"
@@ -16,87 +16,20 @@
     />
     <link rel="stylesheet" href="./public/store/store.css" />
     <link rel="stylesheet" href="./public/store/flavors.css" />
+    <noscript><link rel="stylesheet" href="./public/store/sin-js.css"></noscript>
     <link rel="stylesheet" href="./public/store/checkout.css" />
-    <link rel="stylesheet" href="./public/store/motion.css?v=3s-auto" />
-    <link rel="stylesheet" href="./public/store/intro.css?v=3s-auto" />
-    <link
-      rel="preload"
-      as="image"
-      href="./public/media/brand/logo-transparente.png"
-    />
-    <script src="./public/store/intro.js?v=3s-auto"></script>
+    <link rel="stylesheet" href="./public/store/motion.css" />
+    <link rel="stylesheet" href="./public/store/intro.css" />
+    <link rel="stylesheet" href="./public/store/editorial.css" />
+    <link rel="stylesheet" href="./public/store/portada.css" />
+    <script src="./public/store/intro.js"></script>
+
     <script defer src="./public/store/catalog.js"></script>
+    <script defer src="./public/store/cart-state.js"></script>
     <script defer src="./public/store/cart.js"></script>
-    <script defer src="./public/store/motion.js?v=3s-auto"></script>
+    <script defer src="./public/store/motion.js"></script>
   </head>
   <body id="inicio">
-    <div class="store-intro" aria-hidden="true" inert hidden>
-      <svg
-        class="store-intro__art"
-        width="100%"
-        height="100%"
-        focusable="false"
-      >
-        <defs>
-          <linearGradient
-            id="intro-paper"
-            gradientUnits="userSpaceOnUse"
-            x1="-360"
-            y1="-280"
-            x2="400"
-            y2="350"
-          >
-            <stop stop-color="#fff8ef" />
-            <stop offset=".6" stop-color="#ffebbc" />
-            <stop offset="1" stop-color="#f5bd52" />
-          </linearGradient>
-          <path
-            id="intro-kernel"
-            d="M-24 4C-24-8-12-18 3-18c14 0 25 9 23 20-2 13-18 22-33 20-10-1-17-8-17-18Z"
-          />
-        </defs>
-        <svg x="50%" y="59%" width="1" height="1" overflow="visible">
-          <g class="store-intro__aperture">
-            <!-- The inner contour cuts a seed-shaped window onto the actual store. -->
-            <path
-              fill="url(#intro-paper)"
-              fill-rule="evenodd"
-              d="M-16000-16000H16000V16000H-16000Z M-24 4C-24-8-12-18 3-18c14 0 25 9 23 20-2 13-18 22-33 20-10-1-17-8-17-18Z"
-            />
-            <g class="store-intro__kernel">
-              <use
-                href="#intro-kernel"
-                fill="#f5bd52"
-                stroke="#593822"
-                stroke-width="2"
-              />
-              <path
-                d="M-17 10c7-13 20-4 34-21"
-                fill="none"
-                stroke="#985226"
-                stroke-width="3.5"
-                stroke-linecap="round"
-              />
-              <path
-                d="M-17-1c3-6 7-9 13-11"
-                fill="none"
-                stroke="#fff5d9"
-                stroke-width="3"
-                stroke-linecap="round"
-              />
-            </g>
-          </g>
-        </svg>
-      </svg>
-      <img
-        class="store-intro__logo"
-        width="954"
-        height="364"
-        src="./public/media/brand/logo-transparente.png"
-        alt=""
-        fetchpriority="high"
-      />
-    </div>
     <svg
       width="0"
       height="0"
@@ -105,6 +38,7 @@
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
+
         <symbol
           id="i-bag"
           viewBox="0 0 24 24"
@@ -248,146 +182,38 @@
         >
           <path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
         </symbol>
-        <symbol id="art-0" viewBox="0 0 320 150">
-          <g
-            fill="none"
-            stroke="currentColor"
-            stroke-width="13"
-            transform="rotate(-28 160 75)"
-          >
-            <path d="M-135 -60q80 80 0 135t0 150" />
-            <path d="M-97 -60q80 80 0 135t0 150" />
-            <path d="M-59 -60q80 80 0 135t0 150" />
-            <path d="M-21 -60q80 80 0 135t0 150" />
-            <path d="M17 -60q80 80 0 135t0 150" />
-            <path d="M55 -60q80 80 0 135t0 150" />
-            <path d="M93 -60q80 80 0 135t0 150" />
-            <path d="M131 -60q80 80 0 135t0 150" />
-            <path d="M169 -60q80 80 0 135t0 150" />
-            <path d="M207 -60q80 80 0 135t0 150" />
-            <path d="M245 -60q80 80 0 135t0 150" />
-            <path d="M283 -60q80 80 0 135t0 150" />
-            <path d="M321 -60q80 80 0 135t0 150" />
-          </g>
-        </symbol>
-        <symbol id="art-1" viewBox="0 0 320 150">
-          <g fill="none" stroke="currentColor" stroke-width="10">
-            <ellipse
-              cx="127"
-              cy="148"
-              rx="18"
-              ry="16"
-              transform="rotate(-24 127 148)"
-            />
-            <ellipse
-              cx="127"
-              cy="148"
-              rx="48"
-              ry="38"
-              transform="rotate(-24 127 148)"
-            />
-            <ellipse
-              cx="127"
-              cy="148"
-              rx="78"
-              ry="60"
-              transform="rotate(-24 127 148)"
-            />
-            <ellipse
-              cx="127"
-              cy="148"
-              rx="108"
-              ry="82"
-              transform="rotate(-24 127 148)"
-            />
-            <ellipse
-              cx="127"
-              cy="148"
-              rx="138"
-              ry="104"
-              transform="rotate(-24 127 148)"
-            />
-            <ellipse
-              cx="127"
-              cy="148"
-              rx="168"
-              ry="126"
-              transform="rotate(-24 127 148)"
-            />
-            <ellipse
-              cx="127"
-              cy="148"
-              rx="198"
-              ry="148"
-              transform="rotate(-24 127 148)"
-            />
-            <ellipse
-              cx="127"
-              cy="148"
-              rx="228"
-              ry="170"
-              transform="rotate(-24 127 148)"
-            />
-            <ellipse
-              cx="127"
-              cy="148"
-              rx="258"
-              ry="192"
-              transform="rotate(-24 127 148)"
-            />
-          </g>
-        </symbol>
-        <symbol id="art-2" viewBox="0 0 320 150">
-          <g fill="currentColor" transform="rotate(-28 160 75)">
-            <ellipse cx="-50" cy="-8" rx="22" ry="12" />
-            <ellipse cx="5" cy="-8" rx="22" ry="12" />
-            <ellipse cx="60" cy="-8" rx="22" ry="12" />
-            <ellipse cx="115" cy="-8" rx="22" ry="12" />
-            <ellipse cx="170" cy="-8" rx="22" ry="12" />
-            <ellipse cx="225" cy="-8" rx="22" ry="12" />
-            <ellipse cx="280" cy="-8" rx="22" ry="12" />
-            <ellipse cx="335" cy="-8" rx="22" ry="12" />
-            <ellipse cx="-31" cy="46" rx="22" ry="12" />
-            <ellipse cx="24" cy="46" rx="22" ry="12" />
-            <ellipse cx="79" cy="46" rx="22" ry="12" />
-            <ellipse cx="134" cy="46" rx="22" ry="12" />
-            <ellipse cx="189" cy="46" rx="22" ry="12" />
-            <ellipse cx="244" cy="46" rx="22" ry="12" />
-            <ellipse cx="299" cy="46" rx="22" ry="12" />
-            <ellipse cx="354" cy="46" rx="22" ry="12" />
-            <ellipse cx="-50" cy="100" rx="22" ry="12" />
-            <ellipse cx="5" cy="100" rx="22" ry="12" />
-            <ellipse cx="60" cy="100" rx="22" ry="12" />
-            <ellipse cx="115" cy="100" rx="22" ry="12" />
-            <ellipse cx="170" cy="100" rx="22" ry="12" />
-            <ellipse cx="225" cy="100" rx="22" ry="12" />
-            <ellipse cx="280" cy="100" rx="22" ry="12" />
-            <ellipse cx="335" cy="100" rx="22" ry="12" />
-            <ellipse cx="-31" cy="154" rx="22" ry="12" />
-            <ellipse cx="24" cy="154" rx="22" ry="12" />
-            <ellipse cx="79" cy="154" rx="22" ry="12" />
-            <ellipse cx="134" cy="154" rx="22" ry="12" />
-            <ellipse cx="189" cy="154" rx="22" ry="12" />
-            <ellipse cx="244" cy="154" rx="22" ry="12" />
-            <ellipse cx="299" cy="154" rx="22" ry="12" />
-            <ellipse cx="354" cy="154" rx="22" ry="12" />
-          </g>
-        </symbol>
       </defs>
     </svg>
-    <a class="skip" href="#sabor">Saltar al producto</a>
+    <a class="skip" href="#sabores">Saltar al catálogo</a>
+    <div class="brand-cover" aria-hidden="true">
+      <svg class="brand-film" width="100%" height="100%" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <mask id="opening-cut" x="0" y="0" width="100%" height="100%" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+            <rect width="100%" height="100%" fill="white" />
+            <circle data-opening-iris cx="0" cy="0" r="0" fill="black" />
+          </mask>
+        </defs>
+        <g data-opening-sheet>
+          <rect width="100%" height="100%" fill="#fff8ef" />
+          <g data-opening-camera>
+            <svg class="opening-wordmark" x="12%" y="14%" width="76%" height="72%" viewBox="0 0 954 364">
+              <image href="./public/media/brand/logo-transparente.png" width="954" height="364" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </div>
     <header class="mast">
       <div class="navwrap">
-        <a class="brand-logo" href="#inicio" aria-label="Kronchos, inicio"
-          ><img
-            src="./public/media/brand/logo-transparente.png"
-            width="954"
-            height="364"
-            alt="Kronchos, chochos tostados"
-        /></a>
+        <a class="brand-logo" href="#inicio" aria-label="Kronchos, inicio">
+          <svg viewBox="0 0 954 364" width="954" height="364" aria-hidden="true" focusable="false">
+            <image href="./public/media/brand/logo-transparente.png" width="954" height="364" />
+          </svg>
+        </a>
         <nav aria-label="Navegación principal">
-          <a href="#sabor">El sabor</a><a href="#proximos">Próximos sabores</a
-          ><a href="#marca">Quiénes somos</a>
+          <a href="#sabores">Sabores</a>
+          <a href="#marca">Quiénes somos</a>
+          <a href="#beneficios">Beneficios</a>
         </nav>
         <button
           class="navcart"
@@ -399,237 +225,195 @@
             <use href="#i-bag"></use></svg
           ><span>Carrito</span><b data-cart-count>0</b>
         </button>
+        <a class="btn compra-nav" href="#sabores">Comprar ahora</a>
       </div>
     </header>
     <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 id="hero-title" data-reveal>
-            Que suene<br />el <em>krunch.</em>
-          </h1>
-          <p data-reveal>
-            Chochos tostados ecuatorianos con una cobertura dulce que cruje en
-            cada bocado.
-          </p>
-          <div class="hero-actions" data-reveal>
-            <a href="#sabor" class="btn honey-btn"
-              >Elegir mi bolsa
-              <svg class="icon" aria-hidden="true" focusable="false">
-                <use href="#i-arrow"></use></svg></a
-            ><a href="#proximos" class="underlink">Ver próximos sabores</a>
+      <section class="portada" aria-labelledby="hero-title">
+        <div class="portada-interior">
+          <div class="portada-texto">
+            <h1 id="hero-title">¡Que suene<br>el <em>krunch!</em></h1>
+            <p>Chochos tostados ecuatorianos en cuatro sabores, del limón al chocolate.</p>
+            <a href="#sabores" class="btn compra-nav" data-press>Elegir mis sabores <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-        </div>
-        <div class="hero-art" data-hero-scene>
-          <svg
-            class="stage-rings"
-            viewBox="0 0 640 480"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <g fill="none" stroke="currentColor" stroke-width="2">
-              <ellipse
-                cx="372"
-                cy="254"
-                rx="260"
-                ry="220"
-                transform="rotate(-18 372 254)"
-              />
-              <ellipse
-                cx="372"
-                cy="254"
-                rx="286"
-                ry="245"
-                transform="rotate(-18 372 254)"
-              />
-              <ellipse
-                cx="372"
-                cy="254"
-                rx="313"
-                ry="271"
-                transform="rotate(-18 372 254)"
-              />
-            </g>
-          </svg>
-          <div class="hero-platform">
-            <div class="actor-shadow" aria-hidden="true"></div>
-            <div class="hero-actor" data-hero-float>
-              <div class="hero-pose" data-hero-pose>
-                <img
-                  class="held-pack"
-                  width="351"
-                  height="1030"
-                  src="./public/media/products/bolsa-transparente.png"
-                  alt=""
-                  decoding="async"
-                />
-                <img
-                  class="hero-mascot"
-                  width="513"
-                  height="778"
-                  src="./public/media/brand/personaje-transparente.png"
-                  alt="El personaje de Kronchos saluda y sostiene una bolsa de chochos dulces crocantes."
-                  fetchpriority="high"
-                />
-                <img
-                  class="mascot-glove"
-                  width="513"
-                  height="778"
-                  src="./public/media/brand/personaje-transparente.png"
-                  alt=""
-                  aria-hidden="true"
-                />
+          <div class="bodegon" data-hero-scene>
+            <div data-hero-float>
+              <div data-hero-pose>
+                <img class="bolsa bolsa-sal-limon" src="./public/media/products/empaques/sal-limon-480.webp" srcset="./public/media/products/empaques/sal-limon-144.webp 144w, ./public/media/products/empaques/sal-limon-312.webp 312w, ./public/media/products/empaques/sal-limon-480.webp 480w, ./public/media/products/empaques/sal-limon-648.webp 648w, ./public/media/products/empaques/sal-limon-768.webp 768w" sizes="(max-width: 700px) 23vw, 13vw" width="480" height="1060" alt="">
+                <img class="bolsa bolsa-limon-aji" src="./public/media/products/empaques/limon-aji-480.webp" srcset="./public/media/products/empaques/limon-aji-144.webp 144w, ./public/media/products/empaques/limon-aji-312.webp 312w, ./public/media/products/empaques/limon-aji-480.webp 480w, ./public/media/products/empaques/limon-aji-648.webp 648w, ./public/media/products/empaques/limon-aji-768.webp 768w" sizes="(max-width: 700px) 23vw, 13vw" width="480" height="1060" alt="">
+                <img class="bolsa bolsa-chocolate" src="./public/media/products/empaques/chocolate-480.webp" srcset="./public/media/products/empaques/chocolate-144.webp 144w, ./public/media/products/empaques/chocolate-312.webp 312w, ./public/media/products/empaques/chocolate-480.webp 480w, ./public/media/products/empaques/chocolate-648.webp 648w, ./public/media/products/empaques/chocolate-768.webp 768w" sizes="(max-width: 700px) 23vw, 13vw" width="480" height="1060" alt="">
+                <img class="bolsa bolsa-dulce" src="./public/media/products/empaques/dulce-480.webp" srcset="./public/media/products/empaques/dulce-144.webp 144w, ./public/media/products/empaques/dulce-312.webp 312w, ./public/media/products/empaques/dulce-480.webp 480w, ./public/media/products/empaques/dulce-648.webp 648w, ./public/media/products/empaques/dulce-768.webp 768w" sizes="(max-width: 700px) 23vw, 13vw" width="480" height="1060" alt="">
+                <img class="abrazo" src="./public/media/brand/mascota-abrazo.webp" width="1774" height="887" alt="La mascota de Kronchos abraza los cuatro empaques de chochos tostados.">
+                <img class="abrazo abrazo-frente" src="./public/media/brand/mascota-abrazo.webp" width="1774" height="887" alt="">
               </div>
             </div>
-          </div>
-          <div class="price-seal">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <polygon
-                points="96.00,50.00 96.68,52.62 98.14,55.42 99.10,58.34 98.55,61.08 96.55,63.41 94.13,65.44 92.50,67.60 92.12,70.29 92.40,73.43 92.17,76.50 90.62,78.82 87.88,80.20 84.86,81.15 82.53,82.53 81.15,84.86 80.20,87.88 78.82,90.62 76.50,92.17 73.43,92.40 70.29,92.12 67.60,92.50 65.44,94.13 63.41,96.55 61.08,98.55 58.34,99.10 55.42,98.14 52.62,96.68 50.00,96.00 47.38,96.68 44.58,98.14 41.66,99.10 38.92,98.55 36.59,96.55 34.56,94.13 32.40,92.50 29.71,92.12 26.57,92.40 23.50,92.17 21.18,90.62 19.80,87.88 18.85,84.86 17.47,82.53 15.14,81.15 12.12,80.20 9.38,78.82 7.83,76.50 7.60,73.43 7.88,70.29 7.50,67.60 5.87,65.44 3.45,63.41 1.45,61.08 0.90,58.34 1.86,55.42 3.32,52.62 4.00,50.00 3.32,47.38 1.86,44.58 0.90,41.66 1.45,38.92 3.45,36.59 5.87,34.56 7.50,32.40 7.88,29.71 7.60,26.57 7.83,23.50 9.38,21.18 12.12,19.80 15.14,18.85 17.47,17.47 18.85,15.14 19.80,12.12 21.18,9.38 23.50,7.83 26.57,7.60 29.71,7.88 32.40,7.50 34.56,5.87 36.59,3.45 38.92,1.45 41.66,0.90 44.58,1.86 47.38,3.32 50.00,4.00 52.62,3.32 55.42,1.86 58.34,0.90 61.08,1.45 63.41,3.45 65.44,5.87 67.60,7.50 70.29,7.88 73.43,7.60 76.50,7.83 78.82,9.38 80.20,12.12 81.15,15.14 82.53,17.47 84.86,18.85 87.88,19.80 90.62,21.18 92.17,23.50 92.40,26.57 92.12,29.71 92.50,32.40 94.13,34.56 96.55,36.59 98.55,38.92 99.10,41.66 98.14,44.58 96.68,47.38"
-              />
-            </svg>
-            <div>
-              <strong data-unit-price>$1,25</strong><span>POR BOLSA</span>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="facts">
-        <div>
-          <svg class="icon" aria-hidden="true" focusable="false">
-            <use href="#i-pin"></use>
-          </svg>
-          Ecuador
-        </div>
-        <div>
-          <svg class="icon" aria-hidden="true" focusable="false">
-            <use href="#i-bean"></use>
-          </svg>
-          Chochos tostados
-        </div>
-        <div>
-          <svg class="icon" aria-hidden="true" focusable="false">
-            <use href="#i-weight"></use>
-          </svg>
-          30 g por bolsa
-        </div>
-      </div>
-      <section
-        class="section product-section"
-        id="sabor"
-        tabindex="-1"
-        aria-labelledby="sabor-title"
-      >
-        <div class="product-layout">
-          <figure class="pack-board" data-reveal data-spring>
-            <div class="board-graphic" aria-hidden="true">
-              <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
-                <use href="#art-1" />
+            <div class="price-seal">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <polygon
+                  points="96.00,50.00 96.68,52.62 98.14,55.42 99.10,58.34 98.55,61.08 96.55,63.41 94.13,65.44 92.50,67.60 92.12,70.29 92.40,73.43 92.17,76.50 90.62,78.82 87.88,80.20 84.86,81.15 82.53,82.53 81.15,84.86 80.20,87.88 78.82,90.62 76.50,92.17 73.43,92.40 70.29,92.12 67.60,92.50 65.44,94.13 63.41,96.55 61.08,98.55 58.34,99.10 55.42,98.14 52.62,96.68 50.00,96.00 47.38,96.68 44.58,98.14 41.66,99.10 38.92,98.55 36.59,96.55 34.56,94.13 32.40,92.50 29.71,92.12 26.57,92.40 23.50,92.17 21.18,90.62 19.80,87.88 18.85,84.86 17.47,82.53 15.14,81.15 12.12,80.20 9.38,78.82 7.83,76.50 7.60,73.43 7.88,70.29 7.50,67.60 5.87,65.44 3.45,63.41 1.45,61.08 0.90,58.34 1.86,55.42 3.32,52.62 4.00,50.00 3.32,47.38 1.86,44.58 0.90,41.66 1.45,38.92 3.45,36.59 5.87,34.56 7.50,32.40 7.88,29.71 7.60,26.57 7.83,23.50 9.38,21.18 12.12,19.80 15.14,18.85 17.47,17.47 18.85,15.14 19.80,12.12 21.18,9.38 23.50,7.83 26.57,7.60 29.71,7.88 32.40,7.50 34.56,5.87 36.59,3.45 38.92,1.45 41.66,0.90 44.58,1.86 47.38,3.32 50.00,4.00 52.62,3.32 55.42,1.86 58.34,0.90 61.08,1.45 63.41,3.45 65.44,5.87 67.60,7.50 70.29,7.88 73.43,7.60 76.50,7.83 78.82,9.38 80.20,12.12 81.15,15.14 82.53,17.47 84.86,18.85 87.88,19.80 90.62,21.18 92.17,23.50 92.40,26.57 92.12,29.71 92.50,32.40 94.13,34.56 96.55,36.59 98.55,38.92 99.10,41.66 98.14,44.58 96.68,47.38"
+                />
               </svg>
-            </div>
-            <div class="pack-print" data-spring-layer>
-              <img
-                src="./public/media/products/bolsa-transparente.png"
-                width="351"
-                height="1030"
-                alt="Empaque oficial de Kronchos dulces crocantes, 30 gramos"
-              />
-            </div>
-            <figcaption>Bolsa individual <span>30 g</span></figcaption>
-          </figure>
-          <div class="product-copy">
-            <h2 id="sabor-title" data-reveal>
-              Dulces<br /><em>crocantes.</em>
-            </h2>
-            <p data-reveal>
-              El sabor original de Kronchos: chochos tostados con cobertura
-              dulce, en una bolsa de 30 g para llevar.
-            </p>
-            <div class="price-line" data-reveal>
-              <strong data-unit-price>$1,25</strong><span>por bolsa</span>
-            </div>
-            <div class="buy-controls">
-              <div class="qty" role="group" aria-label="Cantidad de bolsas">
-                <button aria-label="Reducir cantidad" data-buy-minus>
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="#i-minus"></use>
-                  </svg></button
-                ><output data-buy-qty aria-label="Cantidad seleccionada"
-                  >1</output
-                ><button aria-label="Aumentar cantidad" data-buy-plus>
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="#i-plus"></use>
-                  </svg>
-                </button>
+              <div>
+                <strong data-unit-price>$1,25</strong><span>POR BOLSA</span>
               </div>
-              <button class="btn buy-btn" data-add>
-                <svg class="icon" aria-hidden="true" focusable="false">
-                  <use href="#i-bag"></use></svg
-                ><span data-add-label>Añadir al carrito</span>
-              </button>
             </div>
           </div>
         </div>
       </section>
-      <section class="future" id="proximos" aria-labelledby="future-title">
-        <div class="section">
-          <div class="section-heading">
-            <h2 id="future-title">Próximos sabores<span>.</span></h2>
-          </div>
-          <div class="coming-grid">
-            <article class="upcoming-tile flavor-limon" data-reveal data-spring>
-              <div class="flavor-window" aria-hidden="true">
+      <div class="facts" id="beneficios">
+        <div><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Origen ecuatoriano</div>
+        <div><svg class="icon" aria-hidden="true"><use href="#i-bean"/></svg>Chochos tostados</div>
+        <div><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Cuatro sabores</div>
+        <div><svg class="icon" aria-hidden="true"><use href="#i-weight"/></svg>Bolsas de 25 y 30 g</div>
+      </div>
+      <section class="shop" id="sabores" tabindex="-1" aria-labelledby="sabores-title">
+        <span id="sabor" class="catalog-anchor" aria-hidden="true"></span>
+        <div class="section shop-spread">
+          <header class="catalog-guide">
+            <h2 id="sabores-title" data-reveal>Nuestros <em>sabores.</em></h2>
+            <nav class="flavor-index" aria-label="Ir a un sabor" data-reveal>
+              <a class="flavor-dulce" href="#sabor-dulce"><i aria-hidden="true"></i>Dulce crocante</a>
+              <a class="flavor-sal-limon" href="#sabor-sal-limon"><i aria-hidden="true"></i>Sal y limón</a>
+              <a class="flavor-limon-aji" href="#sabor-limon-aji"><i aria-hidden="true"></i>Sal, limón y ají</a>
+              <a class="flavor-chocolate" href="#sabor-chocolate"><i aria-hidden="true"></i>Chocolate</a>
+            </nav>
+            <div class="guide-stage" aria-hidden="true" data-reveal>
+              <div class="guide-mascot"><img src="./public/media/brand/personaje-transparente.png" width="513" height="778" alt="" loading="lazy" decoding="async" /></div>
+              <span class="speech guide-speech" data-guide-caption>El toque dulce</span>
+            </div>
+          </header>
+          <div class="product-list">
+            <noscript><p class="order-fallback"><a class="underlink" href="https://wa.me/593983665962">Pedir mis sabores por WhatsApp</a></p></noscript>
+            <article id="sabor-dulce" class="product-card flavor-dulce" aria-labelledby="nombre-dulce"
+                     data-product="chochos-dulces-crocantes" data-pose="dulce" data-caption="El toque dulce" data-reveal>
+              <div class="flavor-window" data-spring>
                 <div class="flavor-photo" data-spring-layer>
-                  <img
-                    src="./public/media/editorial/afiche-sabores.webp"
-                    width="1280"
-                    height="773"
-                    alt=""
-                    loading="lazy"
-                  />
+                  <img src="./public/media/products/empaques/dulce-312.webp"
+                       srcset="./public/media/products/empaques/dulce-312.webp 312w,
+                             ./public/media/products/empaques/dulce-480.webp 480w,
+                             ./public/media/products/empaques/dulce-648.webp 648w,
+                             ./public/media/products/empaques/dulce-768.webp 768w"
+                       sizes="(max-width: 640px) 155px, (max-width: 920px) 165px, 194px"
+                       width="312" height="689" loading="lazy" decoding="async"
+                       alt="Envase de Kronchos Dulce crocante, 30 g" />
                 </div>
               </div>
-              <div class="tile-foot">
-                <h3>Sal y limón</h3>
-                <span>Próximamente</span>
+              <div class="product-info">
+                <h3 id="nombre-dulce" data-card-name>Dulce crocante</h3>
+                <p class="flavor-description" data-card-description>Chochos tostados con una cobertura dulce y crocante.</p>
+                <div class="product-offer">
+                  <strong data-card-price>$1,25</strong>
+                  <span>Bolsa de <span data-card-weight>30 g</span></span>
+                </div>
+                <div class="purchase-controls">
+                  <div class="qty" role="group" aria-label="Bolsas de Dulce crocante">
+                    <button type="button" data-buy-minus aria-label="Quitar una bolsa de Dulce crocante" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg></button>
+                    <output data-buy-qty aria-label="Cantidad de Dulce crocante">1</output>
+                    <button type="button" data-buy-plus aria-label="Sumar una bolsa de Dulce crocante"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></button>
+                  </div>
+                  <button type="button" class="btn buy-btn catalog-add" data-add aria-label="Añadir Dulce crocante al carrito">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bag"></use></svg><span data-add-label>Añadir al carrito</span>
+                  </button>
+                </div>
               </div>
             </article>
-            <article class="upcoming-tile flavor-aji" data-reveal data-spring>
-              <div class="flavor-window" aria-hidden="true">
+            <article id="sabor-sal-limon" class="product-card flavor-sal-limon" aria-labelledby="nombre-sal-limon"
+                     data-product="sal-limon" data-pose="sal-limon" data-caption="Toque de limón" data-reveal>
+              <div class="flavor-window" data-spring>
                 <div class="flavor-photo" data-spring-layer>
-                  <img
-                    src="./public/media/editorial/afiche-sabores.webp"
-                    width="1280"
-                    height="773"
-                    alt=""
-                    loading="lazy"
-                  />
+                  <img src="./public/media/products/empaques/sal-limon-312.webp"
+                       srcset="./public/media/products/empaques/sal-limon-312.webp 312w,
+                             ./public/media/products/empaques/sal-limon-480.webp 480w,
+                             ./public/media/products/empaques/sal-limon-648.webp 648w,
+                             ./public/media/products/empaques/sal-limon-768.webp 768w"
+                       sizes="(max-width: 640px) 155px, (max-width: 920px) 165px, 194px"
+                       width="312" height="689" loading="lazy" decoding="async"
+                       alt="Envase de Kronchos Sal y limón, 30 g" />
                 </div>
               </div>
-              <div class="tile-foot">
-                <h3>Sal, limón y ají</h3>
-                <span>Próximamente</span>
+              <div class="product-info">
+                <h3 id="nombre-sal-limon" data-card-name>Sal y limón</h3>
+                <p class="flavor-description" data-card-description>Chochos tostados con sal y el toque cítrico del limón.</p>
+                <div class="product-offer">
+                  <strong data-card-price>$1,25</strong>
+                  <span>Bolsa de <span data-card-weight>30 g</span></span>
+                </div>
+                <div class="purchase-controls">
+                  <div class="qty" role="group" aria-label="Bolsas de Sal y limón">
+                    <button type="button" data-buy-minus aria-label="Quitar una bolsa de Sal y limón" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg></button>
+                    <output data-buy-qty aria-label="Cantidad de Sal y limón">1</output>
+                    <button type="button" data-buy-plus aria-label="Sumar una bolsa de Sal y limón"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></button>
+                  </div>
+                  <button type="button" class="btn buy-btn catalog-add" data-add aria-label="Añadir Sal y limón al carrito">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bag"></use></svg><span data-add-label>Añadir al carrito</span>
+                  </button>
+                </div>
               </div>
             </article>
-            <article
-              class="upcoming-tile flavor-chocolate"
-              data-reveal
-              data-spring
-            >
-              <div class="flavor-window" aria-hidden="true">
+            <article id="sabor-limon-aji" class="product-card flavor-limon-aji" aria-labelledby="nombre-limon-aji"
+                     data-product="limon-aji" data-pose="limon-aji" data-caption="Con un toque de ají" data-reveal>
+              <div class="flavor-window" data-spring>
                 <div class="flavor-photo" data-spring-layer>
-                  <img
-                    src="./public/media/editorial/afiche-sabores.webp"
-                    width="1280"
-                    height="773"
-                    alt=""
-                    loading="lazy"
-                  />
+                  <img src="./public/media/products/empaques/limon-aji-312.webp"
+                       srcset="./public/media/products/empaques/limon-aji-312.webp 312w,
+                             ./public/media/products/empaques/limon-aji-480.webp 480w,
+                             ./public/media/products/empaques/limon-aji-648.webp 648w,
+                             ./public/media/products/empaques/limon-aji-768.webp 768w"
+                       sizes="(max-width: 640px) 155px, (max-width: 920px) 165px, 194px"
+                       width="312" height="689" loading="lazy" decoding="async"
+                       alt="Envase de Kronchos Sal, limón y ají, 30 g" />
                 </div>
               </div>
-              <div class="tile-foot">
-                <h3>Chocolate 50 % cacao</h3>
-                <span>Próximamente</span>
+              <div class="product-info">
+                <h3 id="nombre-limon-aji" data-card-name>Sal, limón y ají</h3>
+                <p class="flavor-description" data-card-description>Chochos tostados con sal, limón y un toque de ají.</p>
+                <div class="product-offer">
+                  <strong data-card-price>$1,25</strong>
+                  <span>Bolsa de <span data-card-weight>30 g</span></span>
+                </div>
+                <div class="purchase-controls">
+                  <div class="qty" role="group" aria-label="Bolsas de Sal, limón y ají">
+                    <button type="button" data-buy-minus aria-label="Quitar una bolsa de Sal, limón y ají" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg></button>
+                    <output data-buy-qty aria-label="Cantidad de Sal, limón y ají">1</output>
+                    <button type="button" data-buy-plus aria-label="Sumar una bolsa de Sal, limón y ají"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></button>
+                  </div>
+                  <button type="button" class="btn buy-btn catalog-add" data-add aria-label="Añadir Sal, limón y ají al carrito">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bag"></use></svg><span data-add-label>Añadir al carrito</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article id="sabor-chocolate" class="product-card flavor-chocolate" aria-labelledby="nombre-chocolate"
+                     data-product="chocolate" data-pose="chocolate" data-caption="50 % de cacao" data-reveal>
+              <div class="flavor-window" data-spring>
+                <div class="flavor-photo" data-spring-layer>
+                  <img src="./public/media/products/empaques/chocolate-312.webp"
+                       srcset="./public/media/products/empaques/chocolate-312.webp 312w,
+                             ./public/media/products/empaques/chocolate-480.webp 480w,
+                             ./public/media/products/empaques/chocolate-648.webp 648w,
+                             ./public/media/products/empaques/chocolate-768.webp 768w"
+                       sizes="(max-width: 640px) 155px, (max-width: 920px) 165px, 194px"
+                       width="312" height="689" loading="lazy" decoding="async"
+                       alt="Envase de Kronchos Chocolate 50 % cacao, 25 g" />
+                </div>
+              </div>
+              <div class="product-info">
+                <h3 id="nombre-chocolate" data-card-name>Chocolate 50 % cacao</h3>
+                <p class="flavor-description" data-card-description>Chochos recubiertos de chocolate con 50 % de cacao.</p>
+                <div class="product-offer">
+                  <strong data-card-price>$1,25</strong>
+                  <span>Bolsa de <span data-card-weight>25 g</span></span>
+                </div>
+                <div class="purchase-controls">
+                  <div class="qty" role="group" aria-label="Bolsas de Chocolate 50 % cacao">
+                    <button type="button" data-buy-minus aria-label="Quitar una bolsa de Chocolate 50 % cacao" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg></button>
+                    <output data-buy-qty aria-label="Cantidad de Chocolate 50 % cacao">1</output>
+                    <button type="button" data-buy-plus aria-label="Sumar una bolsa de Chocolate 50 % cacao"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></button>
+                  </div>
+                  <button type="button" class="btn buy-btn catalog-add" data-add aria-label="Añadir Chocolate 50 % cacao al carrito">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bag"></use></svg><span data-add-label>Añadir al carrito</span>
+                  </button>
+                </div>
               </div>
             </article>
           </div>
@@ -646,8 +430,8 @@
             />
           </div>
         </div>
-        <div>
-          <h2>Quiénes <em>Somos.</em></h2>
+        <div data-reveal>
+          <h2>Quiénes <em>somos.</em></h2>
           <p>
             Kronchos es un producto de PROCEGRAM. Conoce a su propietaria y los
             cuatro sabores que le dan su toque al chocho ecuatoriano.
@@ -681,44 +465,32 @@
             <use href="#i-bag"></use>
           </svg>
           <h3>Tu carrito está vacío</h3>
-          <a href="#sabor" class="btn buy-btn" data-cart-browse
-            >Elegir mi bolsa
+          <a href="#sabores" class="btn buy-btn" data-cart-browse
+            >Elegir mis sabores
             <svg class="icon" aria-hidden="true" focusable="false">
               <use href="#i-arrow"></use></svg
           ></a>
         </div>
         <div data-cart-filled hidden>
-          <div class="cart-item">
-            <img
-              src="./public/media/products/bolsa-transparente.png"
-              width="351"
-              height="1030"
-              alt="Bolsa de chochos dulces crocantes"
-            />
-            <div>
-              <h3>Dulces crocantes</h3>
-              <p>30 g · <span data-unit-price>$1,25</span> por bolsa</p>
-              <div class="qty">
-                <button aria-label="Quitar una bolsa" data-line-minus>
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="#i-minus"></use>
-                  </svg></button
-                ><output data-line-qty aria-label="Bolsas en el carrito"
-                  >1</output
-                ><button aria-label="Sumar una bolsa" data-line-plus>
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="#i-plus"></use>
-                  </svg>
-                </button>
+          <ul class="cart-lines" data-cart-lines aria-label="Sabores del carrito"></ul>
+          <template id="cart-line-template">
+            <li class="cart-item">
+              <div class="line-art"><img data-line-photo width="144" height="318" alt="" /></div>
+              <div class="line-info">
+                <h3 data-line-name></h3>
+                <p data-line-unit></p>
+                <div class="line-actions">
+                  <div class="qty" role="group" data-line-group>
+                    <button type="button" data-line-minus><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg></button>
+                    <output data-line-qty></output>
+                    <button type="button" data-line-plus><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></button>
+                  </div>
+                  <button type="button" class="remove" data-line-remove><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bin"></use></svg></button>
+                </div>
+                <strong class="line-total" data-line-subtotal></strong>
               </div>
-            </div>
-          </div>
-          <button class="remove" data-line-remove>
-            <svg class="icon" aria-hidden="true" focusable="false">
-              <use href="#i-bin"></use>
-            </svg>
-            Eliminar
-          </button>
+            </li>
+          </template>
           <div class="subtotal">
             <span>Subtotal</span><strong data-subtotal>$0,00</strong>
           </div>
@@ -752,8 +524,7 @@
           </button>
           <div class="checkout-order">
             <h3>Tu pedido</h3>
-            <p data-checkout-product></p>
-            <p data-checkout-units></p>
+            <ul class="order-summary" data-order-summary aria-label="Detalle del pedido"></ul>
             <div class="checkout-total">
               <span>Total a cancelar</span
               ><strong data-checkout-total>$0,00</strong>

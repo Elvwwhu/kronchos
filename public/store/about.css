@@ -34,26 +34,22 @@
   max-width: 37ch;
   font-size: clamp(17px, 1.4vw, 21px);
 }
-.about-poster {
+.about-collection {
   display: grid;
   align-content: center;
-  gap: 18px;
-  padding: clamp(24px, 4.5vw, 72px);
-  background: #e6edb9;
-  color: #354822;
+  background: #f5dfbb;
+  color: var(--cocoa);
 }
-.about-poster img {
+.about-collection img {
   width: 100%;
   height: auto;
 }
-.about-poster a {
-  display: block;
-  transform: rotate(-2deg);
-  box-shadow: 3px 8px 18px rgb(41 32 25 / 18%);
-}
-.about-poster figcaption {
-  font-weight: 650;
+.about-collection figcaption {
+  padding: 10px clamp(18px, 2.2vw, 34px) 18px;
   font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+  text-wrap: balance;
 }
 .about-story-copy p + p {
   margin-top: 14px;
@@ -106,9 +102,6 @@
   }
   .about-copy {
     padding: 34px 18px;
-  }
-  .about-poster {
-    padding: 28px 22px 18px;
   }
   .about-story {
     grid-template-columns: 1fr;

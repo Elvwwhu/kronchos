@@ -1,0 +1,49 @@
+.mast nav { margin: auto; }
+.compra-nav { background: var(--terra); color: white; border-radius: 10px; white-space: nowrap; }
+.compra-nav:hover { background: #872f12; }
+.portada { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 60% 48%, #fff0af, #ffe390 42%, #f8cc62); color: #2e1b10; }
+.portada::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("./tejido.svg") right top / 142px 122px; opacity: .34; mask-image: linear-gradient(90deg, transparent 28%, black); }
+.portada-interior { max-width: 1580px; margin: auto; min-height: clamp(440px,42vw,680px); display: grid; grid-template-columns: 44% 56%; align-items: center; padding: 3% 5.3%; }
+.portada h1 { margin: 0; font: 800 clamp(54px,7vw,110px)/.96 var(--display); letter-spacing: -.062em; }
+.portada h1 em { color: var(--terra); font-style: normal; }
+.portada-texto p { font-size: clamp(16px,1.4vw,20px); line-height: 1.45; max-width: 38ch; margin: 22px 0; }
+.bodegon { position: relative; width: 100%; aspect-ratio: 1.58; }
+.bodegon [data-hero-float], .bodegon [data-hero-pose] { position: absolute; inset: 0; }
+.bolsa { position: absolute; width: 24%; height: auto; filter: drop-shadow(2px 6px 4px #72451545); transform: rotate(var(--tilt)); transform-origin: 50% 83%; }
+.bolsa-sal-limon { left: 5%; bottom: 6%; --tilt: -7deg; z-index: 2; }
+.bolsa-limon-aji { left: 21%; bottom: 3%; --tilt: -3deg; z-index: 3; }
+.bolsa-chocolate { left: 37%; bottom: 4%; --tilt: 1deg; z-index: 2; }
+.bolsa-dulce { left: 53%; bottom: 10%; --tilt: 6deg; z-index: 1; }
+.abrazo { position: absolute; left: -2%; bottom: 5%; width: 105%; max-width: none; height: auto; pointer-events: none; }
+.abrazo-frente { z-index: 4; clip-path: polygon(0 37%,11% 37%,11% 74%,62% 74%,62% 43%,73% 43%,74% 56%,91% 51%,92% 64%,75% 70%,73% 73%,62% 75%,0 75%); }
+.bodegon .price-seal { left: 45%; top: 0; width: 16%; z-index: 5; }
+.bodegon .price-seal strong { font-size: clamp(19px,2.2vw,35px); }
+.bodegon .price-seal span { font-size: clamp(8px,.8vw,12px); }
+.facts { background: #fff5d9; color: #382519; }
+.facts .icon { color: #994b23; }
+@media (prefers-reduced-motion: no-preference) {
+  .portada:has(.hero-welcomed) .portada-texto > * { animation: portada-entrada 390ms var(--motion-out) 350ms backwards; }
+  .hero-welcomed .bolsa { animation: bolsa-entrada 450ms var(--motion-out) 350ms backwards; }
+  .hero-welcomed .bolsa-limon-aji { animation-delay: 395ms; }
+  .hero-welcomed .bolsa-chocolate { animation-delay: 440ms; }
+  .hero-welcomed .bolsa-dulce { animation-delay: 485ms; }
+  @keyframes portada-entrada { from { opacity: .4; transform: translateY(14px); } }
+  @keyframes bolsa-entrada { from { translate: 0 8%; scale: .94; } }
+}
+@media (max-width: 960px) {
+  .mast .navwrap { height: auto; display: grid; grid-template-columns: 1fr auto auto; gap: 0 10px; padding-block: 4px; }
+  .mast nav { grid-row: 2; grid-column: 1/-1; display: flex; width: 100%; gap: 18px; justify-content: center; }
+  .mast nav a { white-space: nowrap; min-height: 40px; font-size: 13px; }
+}
+@media (max-width: 700px) {
+  .mast .compra-nav { display: none; }
+  .mast .navwrap { grid-template-columns: 1fr auto; }
+  .portada-interior { grid-template-columns: 1fr; padding: 30px 6% 18px; gap: 12px; }
+  .portada h1 { font-size: clamp(46px,11vw,72px); }
+  .portada-texto p { margin: 13px 0 16px; }
+  .bodegon { max-width: 510px; margin: auto; }
+  .facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 0; padding: 16px 4%; }
+  .facts > div { justify-content: flex-start; text-align: left; padding: 0 8px; gap: 8px; font-size: 13px; }
+  .facts > div:nth-child(odd) { border: 0; }
+  .facts .icon { flex-shrink: 0; width: 17px; height: 17px; }
+}

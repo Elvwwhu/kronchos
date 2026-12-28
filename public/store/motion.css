@@ -6,19 +6,9 @@
   display: none;
 }
 
-/* Elements stay readable before the script initializes and if JS is disabled. */
-html[data-motion="on"][data-intro-active] .hero-copy > [data-reveal] {
-  animation-play-state: paused;
-}
-:where(html[data-motion="on"]) .hero-copy > [data-reveal] {
-  animation: kronchos-arrive 480ms var(--motion-out) var(--reveal-delay)
-    backwards;
-}
-:where(html[data-motion="on"]) .hero-copy > [data-reveal]:nth-child(2) {
-  --reveal-delay: 50ms;
-}
-:where(html[data-motion="on"]) .hero-copy > [data-reveal]:nth-child(3) {
-  --reveal-delay: 100ms;
+/* Only an observed, off-screen element can acquire this class. */
+@media (prefers-reduced-motion: no-preference) {
+  .awaiting-view:not(:focus-within) { opacity: 0; }
 }
 :where(html[data-motion="on"]) .hero-welcomed .hero-platform {
   animation: kronchos-actor-entrance 570ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -61,7 +51,7 @@ html[data-motion="on"][data-intro-active] .hero-copy > [data-reveal] {
   transform-origin: 50% 83%;
 }
 :where(html[data-motion="on"]) [data-reveal].arriving {
-  animation: kronchos-arrive 290ms var(--motion-out) var(--reveal-delay)
+  animation: kronchos-arrive 480ms var(--motion-out) var(--reveal-delay)
     backwards;
 }
 :where(html[data-motion="on"]) [data-character].greeting {
@@ -91,51 +81,7 @@ html[data-motion="on"][data-intro-active] .hero-copy > [data-reveal] {
     rotate: 1.3deg;
   }
 }
-/* Keep the mascot visibly alive without a large entrance or whole-body travel. */
-@media (prefers-reduced-motion: reduce) {
-  :where(html[data-motion="on"]) .hero-copy > [data-reveal],
-  :where(html[data-motion="on"]) [data-reveal].arriving,
-  :where(html[data-motion="on"]) .hero-welcomed .hero-platform {
-    animation-name: kronchos-soft-arrival;
-  }
-  :where(html[data-motion="on"]) [data-character].greeting {
-    animation-name: kronchos-soft-greeting;
-  }
-  :where(html[data-motion="on"]) [data-hero-float] {
-    animation-name: kronchos-soft-sway;
-  }
-  html[data-motion="on"] {
-    scroll-behavior: auto;
-  }
-}
-@keyframes kronchos-soft-arrival {
-  from {
-    opacity: 0.72;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes kronchos-soft-sway {
-  from {
-    rotate: -0.4deg;
-  }
-  to {
-    rotate: 0.6deg;
-  }
-}
-@keyframes kronchos-soft-greeting {
-  0%,
-  100% {
-    rotate: 0deg;
-  }
-  40% {
-    rotate: -2deg;
-  }
-  75% {
-    rotate: 1deg;
-  }
-}
+/* Reduced-motion overrides for the whole sequence live in editorial.css. */
 @keyframes kronchos-wave {
   0%,
   65%,
@@ -187,12 +133,12 @@ html[data-motion="on"][data-intro-active] .hero-copy > [data-reveal] {
 
 @keyframes kronchos-arrive {
   from {
-    opacity: 0.48;
-    translate: 0 16px;
+    opacity: 0;
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
-    translate: 0 0;
+    transform: none;
   }
 }
 
@@ -248,4 +194,12 @@ html[data-motion="on"][data-intro-active] .hero-copy > [data-reveal] {
   background-color: #fff8ef;
   color: #593822;
   outline: 2px solid #f5bd52;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="on"] [data-reveal], html[data-motion="on"] [data-character] {
+    visibility: visible;
+    opacity: 1;
+    animation: none;
+  }
 }
