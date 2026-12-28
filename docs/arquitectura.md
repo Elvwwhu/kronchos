@@ -10,10 +10,10 @@
 | `public/media/brand/` | Logotipo, favicon, personaje y abrazo |
 | `public/media/products/empaques/` | Cuatro sabores en cinco resoluciones WebP |
 | `public/media/editorial/` | Composición de la familia de productos |
-| `public/store/` | Estilos, tipografías locales con licencias y JavaScript del navegador |
+| `public/store/` | Estilos en css/, lógica en js/ y fuentes locales con licencias en fonts/ |
 | `docs/brand/` | Manual vigente y originales de referencia fuera del directorio público |
-| `docs/qa/`, `docs/proceso.md` | Registro histórico de etapas anteriores |
-| `.agents/`, `.agent/`, `skills.md` | Herramientas de diseño y revisión del equipo |
+| `docs/historial/` | Registro histórico de etapas anteriores |
+| `docs/equipo/skills.md` | Herramientas de diseño y revisión del equipo |
 
 ## Recorrido
 

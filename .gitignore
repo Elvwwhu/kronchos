@@ -17,3 +17,6 @@ Thumbs.db
 *.key
 /kronchos-portada.zip
 /output/
+/.agent/
+/.agents/
+/Kronchos.zip

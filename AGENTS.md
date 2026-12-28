@@ -1,6 +1,6 @@
 # Kronchos · Acuerdo de trabajo
 
-Leer primero la guía en `docs/brand/guia-de-marca-kronchos.pdf`, el mapa en `docs/arquitectura.md` y las capacidades en `skills.md`. Codex usa este archivo como instrucciones del proyecto. Al empezar con Antigravity, referenciar explícitamente este archivo y `skills.md` en el encargo.
+Leer primero la guía en `docs/brand/guia-de-marca-kronchos.pdf`, el mapa en `docs/arquitectura.md` y las capacidades en `docs/equipo/skills.md`. Codex usa este archivo como instrucciones del proyecto. Al empezar con Antigravity, referenciar explícitamente este archivo y `docs/equipo/skills.md` en el encargo.
 
 ## Encargo vigente
 
@@ -20,7 +20,7 @@ Una misma persona o agente puede asumir varios roles. En cada traspaso identific
 ## Reglas de la experiencia
 
 - Identificar producto, sabor, contenido neto y precio cerca de la acción principal. Si falta confirmar un dato comercial en una maqueta, escribirlo entre corchetes.
-- Aplicar «Tostado y miel». Conservar los JPG oficiales como originales y usar sus versiones PNG con transparencia para el logo, el personaje y el empaque en la tienda. El héroe anima juntos el personaje y la bolsa.
+- Aplicar «Tostado y miel». Conservar los JPG oficiales como originales y usar PNG y WebP optimizados en la tienda. La mascota abraza los cuatro empaques.
 - Escribir en español cercano y directo. Vincular cada afirmación de producto, plazo o promoción a información confirmada por el cliente.
 - Para revisar una pantalla, probar nombre largo, precio de varias cifras, selección rápida, teclado y movimiento reducido. El foco sigue siendo visible y la acción tiene respuesta textual.
 - Comprobar la portada en escritorio y móvil, así como la adición, las cantidades, la persistencia y el cierre del carrito con teclado.
