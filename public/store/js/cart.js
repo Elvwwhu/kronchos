@@ -61,7 +61,7 @@
       "Método de pago: " + payment,
       "Por favor, indíquenme los datos para pagar y enviar el comprobante.",
     ].join("\n");
-    const url = new URL("https://wa.me/593983665962");
+    const url = new URL("https://wa.me/593989261966");
     url.searchParams.set("text", message);
     orderLink.href = url.href;
   }
