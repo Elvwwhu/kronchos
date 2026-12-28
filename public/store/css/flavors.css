@@ -63,7 +63,7 @@
   height: clamp(366px, 32vw, 488px);
   transform-origin: center 65%;
 }
-.flavor-photo img {
+.flavor-photo .pack {
   width: auto;
   height: 85%;
   max-width: 84%;
@@ -144,7 +144,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .product-list .product-card.arriving { animation: shelf-arrive 320ms var(--motion-out) var(--reveal-delay) backwards; }
-  .product-card.arriving .flavor-photo img { animation: unwrap 310ms var(--motion-out) var(--reveal-delay) backwards; }
+  .product-card.arriving .flavor-photo .pack { animation: unwrap 310ms var(--motion-out) var(--reveal-delay) backwards; }
 }
 @keyframes shelf-arrive {
   from { opacity: 0; transform: translateY(30px); }

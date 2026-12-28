@@ -4,7 +4,7 @@ Leer primero la guía en `docs/brand/guia-de-marca-kronchos.pdf`, el mapa en `do
 
 ## Encargo vigente
 
-Desarrollar la portada de la tienda B2C, la ficha integrada y el carrito local de chochos tostados. Trabajar una fase a la vez. La guía y las skills de la fase documental siguen orientando la experiencia de compra.
+Desarrollar la portada de la tienda B2C, la ficha integrada y el carrito local de chochos deshidratados. Trabajar una fase a la vez. La guía y las skills de la fase documental siguen orientando la experiencia de compra.
 
 ## Roles y entregas
 

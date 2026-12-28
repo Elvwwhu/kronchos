@@ -1,6 +1,6 @@
 # Kronchos
 
-PROCEGRAM ofrece cuatro sabores de chochos tostados ecuatorianos a $1,25 por bolsa. Dulce crocante, Sal y limón y Sal, limón y ají contienen 30 g. Chocolate 50 % cacao contiene 25 g.
+PROCEGRAM ofrece cuatro sabores de chochos deshidratados ecuatorianos a $1,25 por bolsa. Dulce crocante, Sal y limón y Sal, limón y ají contienen 30 g. Chocolate 50 % cacao contiene 25 g.
 
 La compra parte de la elección del sabor y la cantidad. El cliente revisa el total y elige Deuna o transferencia. El pedido se prepara para WhatsApp al 0989261966. PROCEGRAM confirma el pago y la entrega. El mismo número se utiliza para llamadas y pedidos.
 

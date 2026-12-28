@@ -9,7 +9,7 @@
       slug: "dulce",
       name: "Dulce crocante",
       netWeight: "30 g",
-      description: "Chochos tostados con una cobertura dulce y crocante.",
+      description: "Chochos deshidratados con una cobertura dulce y crocante.",
       unitCents,
     },
     {
@@ -17,7 +17,7 @@
       slug: "sal-limon",
       name: "Sal y limón",
       netWeight: "30 g",
-      description: "Chochos tostados con sal y el toque cítrico del limón.",
+      description: "Chochos deshidratados con sal y el toque cítrico del limón.",
       unitCents,
     },
     {
@@ -25,7 +25,7 @@
       slug: "limon-aji",
       name: "Sal, limón y ají",
       netWeight: "30 g",
-      description: "Chochos tostados con sal, limón y un toque de ají.",
+      description: "Chochos deshidratados con sal, limón y un toque de ají.",
       unitCents,
     },
     {

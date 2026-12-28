@@ -11,9 +11,15 @@
 | `public/media/products/empaques/` | Cuatro sabores en cinco resoluciones WebP |
 | `public/media/editorial/` | Composición de la familia de productos |
 | `public/store/` | Estilos en css/, lógica en js/ y fuentes locales con licencias en fonts/ |
-| `docs/brand/` | Manual vigente y originales de referencia fuera del directorio público |
+| `docs/brand/` | Manual anterior al cambio de leyenda y artes de referencia fuera del directorio público |
 | `docs/historial/` | Registro histórico de etapas anteriores |
 | `docs/equipo/skills.md` | Herramientas de diseño y revisión del equipo |
+
+## Logotipo y empaques
+
+El archivo vigente es [kronchos.svg](../public/media/brand/kronchos.svg). La leyenda es «Chochos deshidratados». Los trazos están convertidos en curvas. Para conservar la apertura por la primera «o», mantén el lienzo de 954 × 364 y el centro de la letra en (258,6; 208,5).
+
+Los WebP de producto conservan el arte recibido. La clase `.pack` añade [descriptor.svg](../public/media/brand/descriptor.svg) sobre la franja de cada sabor. Usa la composición completa al exportar otras piezas. Los originales y el manual de referencia reflejan la identidad anterior.
 
 ## Recorrido
 

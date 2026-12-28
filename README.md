@@ -1,10 +1,10 @@
-![Kronchos de PROCEGRAM. Chochos tostados ecuatorianos en cuatro sabores](docs/brand/banner.png)
+![Kronchos de PROCEGRAM. Chochos deshidratados ecuatorianos en cuatro sabores](docs/brand/banner.png)
 
 # Kronchos · PROCEGRAM
 
-Tienda en español de Ecuador para combinar cuatro sabores de chochos tostados. Cada bolsa cuesta USD 1,25. El cliente revisa las cantidades, selecciona Deuna o transferencia bancaria y abre WhatsApp con el pedido preparado. El comercio confirma el importe, valida el comprobante y coordina la entrega.
+Tienda en español de Ecuador para combinar cuatro sabores de chochos deshidratados. Cada bolsa cuesta USD 1,25. El cliente revisa las cantidades, selecciona Deuna o transferencia bancaria y abre WhatsApp con el pedido preparado. El comercio confirma el importe, valida el comprobante y coordina la entrega.
 
-[Manual de marca](docs/brand/guia-de-marca-kronchos.pdf) · [Arquitectura](docs/arquitectura.md) · [Auditoría y pruebas](docs/auditoria.md) · [Ficha del producto](PRODUCT.md)
+[Logotipo vigente en SVG](public/media/brand/kronchos.svg) · [PNG transparente](public/media/brand/logo-transparente.png) · [Manual de marca de referencia](docs/brand/guia-de-marca-kronchos.pdf) · [Arquitectura](docs/arquitectura.md) · [Auditoría y pruebas](docs/auditoria.md) · [Ficha del producto](PRODUCT.md)
 
 ## Por dónde empezar
 

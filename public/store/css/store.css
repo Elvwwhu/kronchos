@@ -567,7 +567,7 @@ dialog::backdrop {
   border-radius: 8px;
   background: var(--wash, var(--honey));
 }
-.line-art img {
+.line-art .pack {
   width: auto;
   height: 97px;
   max-width: 80%;
@@ -806,4 +806,25 @@ html[data-motion="on"] {
   .facts > div {
     padding-inline: 5px;
   }
+}
+
+/* La leyenda vectorial se mueve con el empaque y conserva los artes de origen. */
+.pack {
+  display: block;
+  position: relative;
+  aspect-ratio: 768 / 1696;
+}
+.pack img { width: 100%; height: 100%; }
+.bolsa-dulce, .flavor-dulce { --band: #885924; }
+.bolsa-sal-limon, .flavor-sal-limon { --band: #63b837; }
+.bolsa-limon-aji, .flavor-limon-aji { --band: #ae0d23; }
+.bolsa-chocolate, .flavor-chocolate { --band: #35270f; }
+.pack::after {
+  content: "";
+  position: absolute;
+  inset: 26.06% auto auto 33.42%;
+  width: 30.2%;
+  height: 1.62%;
+  background: var(--band) url("../../media/brand/descriptor.svg") center / 96% 75% no-repeat;
+  pointer-events: none;
 }
